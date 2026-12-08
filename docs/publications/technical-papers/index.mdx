@@ -1,0 +1,42 @@
+---
+hide_title: true
+title: Technical Papers
+description: "Research-style papers and long-form technical work"
+---
+
+import {DocHero, DocGrid, DocCard, DocNote} from '@site/src/components/DocLanding';
+
+<DocHero
+  eyebrow="Technical papers · research-style"
+  title="Long-form work with the reasoning left in."
+  lead="Technical papers are long-form, research-style documents. They focus on problem framing, system design, methods, evaluation, and practical insights."
+/>
+
+<DocGrid>
+  <DocCard
+    index="Paper 01"
+    title="Continuous Authentication"
+    description="Behavioral biometrics, risk classification, system architecture, results, and future work — in nine parts."
+    href="/publications/technical-papers/continuous-authentication"
+    meta="9 parts"
+  />
+</DocGrid>
+
+## Inside the Continuous Authentication paper
+
+1. [Abstract](/publications/technical-papers/continuous-authentication/abstract)
+2. [Problem context](/publications/technical-papers/continuous-authentication/problem-context)
+3. [System architecture](/publications/technical-papers/continuous-authentication/system-architecture)
+4. [Biometric models — physiological](/publications/technical-papers/continuous-authentication/biometric-models-part1)
+5. [Biometric models — behavioral](/publications/technical-papers/continuous-authentication/biometric-models-part2)
+6. [Risk classification and decision logic](/publications/technical-papers/continuous-authentication/risk-classification)
+7. [Results and performance analysis](/publications/technical-papers/continuous-authentication/results-performance-analysis)
+8. [Conclusion and future work](/publications/technical-papers/continuous-authentication/conclusion-and-future-work)
+
+<DocNote>
+  Each paper has a dedicated index page and a full set of sections. Start at the index and read in order — the later sections assume the model defined earlier.
+</DocNote>
+
+<Callout type="tip" title="Reading for implementation">
+  If you are here to build rather than cite, read the architecture and risk classification sections first, then return to the biometric model detail.
+</Callout>

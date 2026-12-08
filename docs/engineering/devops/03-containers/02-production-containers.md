@@ -120,10 +120,10 @@ A container is not a special thing. It is a Linux process with:
 ```mermaid
 graph TD
     Container["Container Process (PID 3841)"] --> NS["Namespaces"]
-    NS --> PID["PID namespace\n(isolated process tree)"]
-    NS --> NET["Network namespace\n(own interfaces, IP)"]
-    NS --> MNT["Mount namespace\n(own filesystem view)"]
-    NS --> UTS["UTS namespace\n(own hostname)"]
+    NS --> PID["PID namespace<br/>(isolated process tree)"]
+    NS --> NET["Network namespace<br/>(own interfaces, IP)"]
+    NS --> MNT["Mount namespace<br/>(own filesystem view)"]
+    NS --> UTS["UTS namespace<br/>(own hostname)"]
     Container --> CG["Cgroups"]
     CG --> CPU["CPU limit"]
     CG --> MEM["Memory limit"]

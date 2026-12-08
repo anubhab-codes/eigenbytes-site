@@ -16,7 +16,7 @@ No external CI server to manage. No webhooks to configure. The pipeline lives in
 
 ```mermaid
 graph TD
-    Trigger["Trigger\n(push, PR, schedule)"] --> WF[Workflow]
+    Trigger["Trigger<br/>(push, PR, schedule)"] --> WF[Workflow]
     WF --> J1[Job: build]
     WF --> J2[Job: test]
     J1 --> S1[Step: checkout]

@@ -5,33 +5,31 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'AG',
-  tagline: 'Clarity over Articulation. Always.',
+  title: 'Eigenbytes',
+  tagline: 'Architect. Engineer. Builder. Identity, platforms and AI.',
   favicon: 'img/eigenbytes-favicon.svg',
 
-  // ✅ Enable Mermaid in Markdown
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
   },
 
-  // ✅ Load Mermaid theme
   themes: ['@docusaurus/theme-mermaid'],
 
-  // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    v4: true,
   },
 
-  // Set the production url of your site here
   url: 'https://eigenbytes.com',
-  // Set the /<baseUrl>/ pathname under which your site is served
   baseUrl: '/',
 
-  // GitHub pages deployment config.
   organizationName: 'anubhab-codes',
   projectName: 'eigenbytes-site',
 
   onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
 
   i18n: {
     defaultLocale: 'en',
@@ -42,7 +40,7 @@ const config: Config = {
     [
       'classic',
       {
-        docs: false, // ✅ disable default single docs instance
+        docs: false,
         blog: false,
         theme: {
           customCss: './src/css/custom.css',
@@ -59,6 +57,7 @@ const config: Config = {
         path: 'docs/engineering',
         routeBasePath: 'engineering',
         sidebarPath: require.resolve('./sidebarsEngineering.ts'),
+        editUrl: 'https://github.com/anubhab-codes/eigenbytes-site/tree/main/',
       },
     ],
     [
@@ -68,55 +67,83 @@ const config: Config = {
         path: 'docs/publications',
         routeBasePath: 'publications',
         sidebarPath: require.resolve('./sidebarsPublications.ts'),
+        editUrl: 'https://github.com/anubhab-codes/eigenbytes-site/tree/main/',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'templates',
+        path: 'docs/templates',
+        routeBasePath: 'templates',
+        sidebarPath: require.resolve('./sidebarsTemplates.ts'),
+        editUrl: 'https://github.com/anubhab-codes/eigenbytes-site/tree/main/',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'perspectives',
+        path: 'docs/perspectives',
+        routeBasePath: 'perspectives',
+        sidebarPath: require.resolve('./sidebarsPerspectives.ts'),
+        editUrl: 'https://github.com/anubhab-codes/eigenbytes-site/tree/main/',
       },
     ],
   ],
 
   themeConfig: {
     image: 'img/og-default-compressed.png',
+    metadata: [
+      {
+        name: 'keywords',
+        content:
+          'identity architect, platform engineering, AI architecture, AI security, IAM, IGA, non-human identity, agentic AI, Saviynt, Okta, Microsoft Entra, enterprise architecture, Kubernetes',
+      },
+      {name: 'author', content: 'Anubhab Ghosh'},
+    ],
     colorMode: {
-      respectPrefersColorScheme: true,
+      defaultMode: 'dark',
+      disableSwitch: false,
+      respectPrefersColorScheme: false,
     },
 
     navbar: {
-      title: 'Home',
+      title: 'eigenbytes.',
+      logo: {
+        alt: 'Eigenbytes',
+        src: 'img/logo-mark.svg',
+      },
+      hideOnScroll: false,
       items: [
-        {to: '/engineering', label: 'Engineering', position: 'left'},
-        {to: '/publications', label: 'Publications', position: 'left'},
-        {to: '/resume', label: 'Resume', position: 'left'},
+        {to: '/work', label: 'Work', position: 'left'},
+        {to: '/library', label: 'Library', position: 'left'},
+        {to: '/research', label: 'Research', position: 'left'},
+        {to: '/about', label: 'About', position: 'left'},
         {
           href: 'https://github.com/anubhab-codes',
           position: 'right',
           className: 'header-github-link',
+          'aria-label': 'GitHub',
         },
         {
           href: 'https://www.linkedin.com/in/anubhab-ghosh/',
           position: 'right',
           className: 'header-linkedin-link',
+          'aria-label': 'LinkedIn',
+        },
+        {
+          href: 'mailto:anubhab.connect@outlook.com',
+          label: "Let's talk",
+          position: 'right',
+          className: 'navbar-cta',
         },
       ],
     },
 
     footer: {
       style: 'dark',
-      links: [
-        {
-          title: 'Site',
-          items: [
-            {label: 'Engineering', to: '/engineering'},
-            {label: 'Publications', to: '/publications'},
-            {label: 'Resume', to: '/resume'},
-          ],
-        },
-        {
-          title: 'More',
-          items: [
-            {label: 'GitHub', href: 'https://github.com/anubhab-codes'},
-            {label: 'LinkedIn', href: 'https://www.linkedin.com/in/anubhab-ghosh/'},
-            {label: 'Lichess', href: 'https://lichess.org/@/ravenclaw_x'},
-          ],
-        },
-      ],
+      links: [],
       copyright: `Copyright © ${new Date().getFullYear()} Anubhab Ghosh.`,
     },
 
@@ -124,7 +151,58 @@ const config: Config = {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
     },
+
+    mermaid: {
+      theme: {dark: 'base', light: 'base'},
+      options: {
+        themeVariables: {
+          primaryColor: '#0e2a33',
+          primaryTextColor: '#e9eef7',
+          primaryBorderColor: '#2dd4bf',
+          lineColor: '#5b667a',
+          secondaryColor: '#131b2c',
+          tertiaryColor: '#0d1320',
+          edgeLabelBackground: '#0d1320',
+          clusterBkg: '#0d1320',
+          clusterBorder: '#2a3548',
+          titleColor: '#e9eef7',
+          nodeTextColor: '#e9eef7',
+          textColor: '#e9eef7',
+          fontFamily: 'Inter, system-ui, sans-serif',
+        },
+      },
+    },
   } satisfies Preset.ThemeConfig,
+
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {type: 'application/ld+json'},
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: 'Anubhab Ghosh',
+        jobTitle: 'Architect. Engineer. Builder.',
+        url: 'https://eigenbytes.com',
+        email: 'anubhab.connect@outlook.com',
+        image: 'https://eigenbytes.com/img/og-default-compressed.png',
+        description:
+          'Architect, engineer and builder working across identity, platform engineering and artificial intelligence.',
+        sameAs: [
+          'https://github.com/anubhab-codes',
+          'https://www.linkedin.com/in/anubhab-ghosh/',
+        ],
+        knowsAbout: [
+          'Identity and Access Management',
+          'Identity Governance and Administration',
+          'Non-human Identity',
+          'Artificial Intelligence',
+          'Kubernetes',
+          'Platform Engineering',
+        ],
+      }),
+    },
+  ],
 };
 
 export default config;

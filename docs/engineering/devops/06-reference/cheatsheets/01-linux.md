@@ -146,7 +146,7 @@ usermod -aG docker username    # add a user to the docker group
 ```bash
 ping google.com                # test if a host is reachable
 curl -I https://example.com    # fetch just the HTTP headers
-curl -o file.zip https://...   # download a file
+curl -o file.zip https://example.com/file.zip  # download a file
 wget https://example.com/file  # download a file (alternative to curl)
 
 ss -tlnp                       # show all listening TCP ports and which process owns them

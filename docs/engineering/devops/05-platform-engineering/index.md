@@ -18,12 +18,12 @@ Platform engineering is the discipline of building automated, reliable paths fro
 
 ```mermaid
 graph LR
-    Dev[Developer pushes code] --> CI[CI Pipeline\nGitHub Actions]
-    CI -->|build + test pass| Artifact[Container Image\nPushed to Registry]
-    Artifact --> CD[GitOps Sync\nArgoCD]
+    Dev[Developer pushes code] --> CI[CI Pipeline<br/>GitHub Actions]
+    CI -->|build + test pass| Artifact[Container Image<br/>Pushed to Registry]
+    Artifact --> CD[GitOps Sync<br/>ArgoCD]
     CD -->|applies to| K8s[Kubernetes Cluster]
-    K8s --> Helm[Helm manages\nK8s resources]
-    Terraform[Terraform provisions\ninfrastructure] --> K8s
+    K8s --> Helm[Helm manages<br/>K8s resources]
+    Terraform[Terraform provisions<br/>infrastructure] --> K8s
 ```
 
 Each tool in this chain has a specific job:

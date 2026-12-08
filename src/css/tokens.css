@@ -1,0 +1,85 @@
+/* Eigenbytes design tokens — "Obsidian · Teal · Ember" */
+
+:root {
+  --eb-ink-950: #060911;
+  --eb-ink-900: #0b0f1a;
+  --eb-ink-800: #0d1320;
+  --eb-ink-700: #131b2c;
+  --eb-ink-600: #1f2a3d;
+
+  --eb-teal-300: #5eead4;
+  --eb-teal-400: #2dd4bf;
+  --eb-teal-500: #14b8a6;
+  --eb-teal-600: #0e7c86;
+  --eb-teal-700: #0b6670;
+
+  --eb-ember-400: #fbbf24;
+  --eb-ember-500: #f59e0b;
+  --eb-ember-600: #d97706;
+
+  --eb-blue-500: #3b82f6;
+
+  /* Semantic — light */
+  --eb-bg: #f7f8fb;
+  --eb-bg-elevated: #eef1f7;
+  --eb-surface: #ffffff;
+  --eb-surface-2: #f1f4f9;
+  --eb-surface-3: #e9edf5;
+  --eb-border: #e3e8f0;
+  --eb-border-strong: #cfd7e6;
+  --eb-text: #0b1220;
+  --eb-text-soft: #33405a;
+  --eb-muted: #5b667a;
+  --eb-faint: #8b95a8;
+  --eb-primary: #0e7c86;
+  --eb-primary-soft: rgba(14, 124, 134, 0.1);
+  --eb-accent: #b45309;
+  --eb-accent-soft: rgba(217, 119, 6, 0.12);
+  --eb-glow: linear-gradient(135deg, #14b8a6, #3b82f6);
+  --eb-grid-line: rgba(11, 18, 32, 0.055);
+  --eb-shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
+  --eb-shadow-md: 0 12px 32px -12px rgba(11, 18, 32, 0.18);
+  --eb-shadow-lg: 0 32px 64px -24px rgba(11, 18, 32, 0.28);
+  --eb-hero-bg: radial-gradient(900px 480px at 78% -10%, rgba(45, 212, 191, 0.16), transparent 62%),
+    radial-gradient(700px 420px at 8% 0%, rgba(59, 130, 246, 0.12), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
+
+  --eb-font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --eb-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --eb-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --eb-max: 1200px;
+  --eb-radius-sm: 10px;
+  --eb-radius: 16px;
+  --eb-radius-lg: 22px;
+  --eb-radius-pill: 999px;
+  --eb-nav-h: 66px;
+
+  --eb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+  --eb-bg: #060911;
+  --eb-bg-elevated: #0a0f1b;
+  --eb-surface: #0d1320;
+  --eb-surface-2: #131b2c;
+  --eb-surface-3: #182238;
+  --eb-border: #1f2a3d;
+  --eb-border-strong: #2b3850;
+  --eb-text: #e9eef7;
+  --eb-text-soft: #c3ccdb;
+  --eb-muted: #93a1b8;
+  --eb-faint: #6b7890;
+  --eb-primary: #2dd4bf;
+  --eb-primary-soft: rgba(45, 212, 191, 0.12);
+  --eb-accent: #fbbf24;
+  --eb-accent-soft: rgba(251, 191, 36, 0.12);
+  --eb-glow: linear-gradient(135deg, #2dd4bf, #3b82f6);
+  --eb-grid-line: rgba(233, 238, 247, 0.055);
+  --eb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --eb-shadow-md: 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  --eb-shadow-lg: 0 40px 80px -32px rgba(0, 0, 0, 0.75);
+  --eb-hero-bg: radial-gradient(900px 480px at 78% -10%, rgba(45, 212, 191, 0.18), transparent 62%),
+    radial-gradient(700px 420px at 8% 0%, rgba(59, 130, 246, 0.14), transparent 60%),
+    linear-gradient(180deg, #080c16 0%, #060911 100%);
+}

@@ -1,0 +1,84 @@
+---
+hide_title: true
+title: Templates & Playbooks
+sidebar_position: 0
+description: "Reusable artefacts for framing problems, recording decisions, designing solutions, and running identity migrations"
+---
+
+import {DocHero, DocGrid, DocCard, DocNote} from '@site/src/components/DocLanding';
+
+<DocHero
+  eyebrow="Practice · reusable artefacts"
+  title="Templates for the problem, not the tool."
+  lead="Architecture fails in the gaps between documents. These templates close those gaps: one place to frame the problem, one place to record the decision, one place to prove the system can be operated."
+/>
+
+<DocNote>
+  **How to use this section.** Copy the template into your own repository, fill it in, and keep it next to the code. A template is not bureaucracy — it is the smallest artefact that keeps a decision legible six months later.
+</DocNote>
+
+## The six artefacts
+
+<DocGrid>
+  <DocCard
+    index="01 · Discovery"
+    title="Problem Framing Canvas"
+    description="Turn an ambiguous request into a bounded problem with constraints, stakeholders, success signals, and non-goals."
+    href="/templates/problem-framing-canvas"
+    meta="1 page"
+  />
+  <DocCard
+    index="02 · Decision"
+    title="Architecture Decision Record"
+    description="Capture one decision, the options considered, the trade-off accepted, and the consequences the team must live with."
+    href="/templates/architecture-decision-record"
+    meta="1 page"
+  />
+  <DocCard
+    index="03 · Design"
+    title="Solution Design Document"
+    description="A complete design narrative: requirements, architecture, data model, interfaces, failure modes, and rollout."
+    href="/templates/solution-design-document"
+    meta="6–10 pages"
+  />
+  <DocCard
+    index="04 · Migration"
+    title="Identity Migration Plan"
+    description="Sequence a migration from current to target state with waves, dependencies, rollback gates, and cutover criteria."
+    href="/templates/identity-migration-plan"
+    meta="4–8 pages"
+  />
+  <DocCard
+    index="05 · Security"
+    title="Threat Model"
+    description="Map assets, actors, trust boundaries, and abuse paths before they become incidents — with mitigations and owners."
+    href="/templates/threat-model"
+    meta="2–4 pages"
+  />
+  <DocCard
+    index="06 · Operations"
+    title="Operations Runbook"
+    description="Make a system operable: health checks, routine tasks, failure playbooks, escalation paths, and rollback steps."
+    href="/templates/operations-runbook"
+    meta="2–5 pages"
+  />
+</DocGrid>
+
+## The order that works
+
+1. **Frame the problem** before proposing a solution. Most architecture debt starts with a solution looking for a problem.
+2. **Record the decision** as soon as a trade-off is accepted. If it is not written down, it will be re-litigated.
+3. **Design the solution** at the level the audience needs — not lower, not higher.
+4. **Plan the migration** in waves that can be rolled back independently.
+5. **Threat model** the target state before go-live, not after the first incident.
+6. **Write the runbook** while the system is still fresh in your head.
+
+## What good looks like
+
+<Callout type="tip" title="A template is done when">
+  Someone who was not in the room can read it and make the next decision without asking you. If they still need your context, the document is not finished.
+</Callout>
+
+<Callout type="warning" title="Do not fill every box">
+  Empty sections are honest. Invented content is not. Delete what does not apply and say why it does not apply.
+</Callout>

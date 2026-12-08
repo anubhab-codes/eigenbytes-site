@@ -16,10 +16,10 @@ You define an Application — a pointer to a Git repo, a path inside that repo, 
 
 ```mermaid
 graph TD
-    Git[Git Repository] --> AC[ArgoCD\nAPI Server]
-    AC --> Repo[Repo Server\nfetches + renders manifests]
+    Git[Git Repository] --> AC[ArgoCD<br/>API Server]
+    AC --> Repo[Repo Server<br/>fetches + renders manifests]
     Repo --> AC
-    AC --> App[Application Controller\ncompares desired vs actual]
+    AC --> App[Application Controller<br/>compares desired vs actual]
     App -->|applies diff| K8s[Kubernetes API]
     User[User / CI] -->|create/update App| AC
     AC --> UI[Web UI]

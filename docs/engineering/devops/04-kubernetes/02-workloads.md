@@ -183,9 +183,9 @@ kubectl delete job report-manual
 
 ```mermaid
 graph TD
-    Q1{Needs to run\ncontinuously?}
-    Q1 -->|No| Q2{Runs on\na schedule?}
-    Q1 -->|Yes| Q3{Needs stable\nidentity/storage?}
+    Q1{Needs to run<br/>continuously?}
+    Q1 -->|No| Q2{Runs on<br/>a schedule?}
+    Q1 -->|Yes| Q3{Needs stable<br/>identity/storage?}
     Q2 -->|Yes| CRON[CronJob]
     Q2 -->|No| JOB[Job]
     Q3 -->|Yes| STS[StatefulSet]

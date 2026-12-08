@@ -30,11 +30,11 @@ A pipeline is a sequence of stages. Each stage must pass before the next begins.
 
 ```mermaid
 graph LR
-    Code[Code Push] --> Build[Build\nCompile, package]
-    Build --> Test[Test\nUnit, integration]
-    Test --> Lint[Quality\nLint, security scan]
-    Lint --> Publish[Publish\nPush image to registry]
-    Publish --> Deploy[Deploy\nUpdate environment]
+    Code[Code Push] --> Build[Build<br/>Compile, package]
+    Build --> Test[Test<br/>Unit, integration]
+    Test --> Lint[Quality<br/>Lint, security scan]
+    Lint --> Publish[Publish<br/>Push image to registry]
+    Publish --> Deploy[Deploy<br/>Update environment]
 ```
 
 **Build** — compile the application, install dependencies, produce an artifact (binary, container image).

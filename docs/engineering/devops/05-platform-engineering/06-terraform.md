@@ -39,9 +39,9 @@ Terraform maintains a **state file** that records what it has created. Every res
 
 ```mermaid
 graph LR
-    Code[Terraform code] --> Plan[Plan\ncompare code vs state]
+    Code[Terraform code] --> Plan[Plan<br/>compare code vs state]
     State[State file] --> Plan
-    Plan --> Apply[Apply\nExecute changes]
+    Plan --> Apply[Apply<br/>Execute changes]
     Apply --> State
     Apply --> Cloud[Cloud infrastructure]
 ```

@@ -140,11 +140,11 @@ If the app does not respond locally: it has not started or is listening on the w
 ```mermaid
 graph TD
     Start[Pod not working] --> Status{kubectl get pod}
-    Status -->|Pending| Pending[kubectl describe pod\ncheck Events]
-    Status -->|CrashLoop| Crash[kubectl logs --previous\ncheck exit code]
+    Status -->|Pending| Pending[kubectl describe pod<br/>check Events]
+    Status -->|CrashLoop| Crash[kubectl logs --previous<br/>check exit code]
     Status -->|Running, no traffic| Endpoints{kubectl get endpoints}
-    Endpoints -->|none| Labels[kubectl get pods --show-labels\nfix selector mismatch]
-    Endpoints -->|has IPs| Exec[kubectl exec -- sh\ncurl localhost:PORT]
+    Endpoints -->|none| Labels[kubectl get pods --show-labels<br/>fix selector mismatch]
+    Endpoints -->|has IPs| Exec[kubectl exec -- sh<br/>curl localhost:PORT]
 ```
 
 ---

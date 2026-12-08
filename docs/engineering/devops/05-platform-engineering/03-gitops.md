@@ -24,7 +24,7 @@ graph LR
 
     subgraph "GitOps (Pull-based)"
         Dev[Developer] -->|git push| Repo[Git Repository]
-        Controller[GitOps Controller\nin the cluster] -->|watches| Repo
+        Controller[GitOps Controller<br/>in the cluster] -->|watches| Repo
         Controller -->|reconciles| K2[Cluster]
     end
 ```
@@ -54,7 +54,7 @@ graph TD
     Git[Git Repository] -->|desired state| Controller[GitOps Controller]
     Cluster[Kubernetes Cluster] -->|actual state| Controller
     Controller -->|diff| Diff{Drift?}
-    Diff -->|Yes| Apply[Apply changes\nconverge to desired]
+    Diff -->|Yes| Apply[Apply changes<br/>converge to desired]
     Diff -->|No| Watch[Continue watching]
     Apply --> Watch
 ```

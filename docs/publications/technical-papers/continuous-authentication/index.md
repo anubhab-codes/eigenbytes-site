@@ -1,5 +1,7 @@
 ---
 title: "Deep Learning–Enabled Multimodal Continuous Authentication"
+sidebar_label: Continuous Authentication
+sidebar_position: 1
 type: publication
 status: "Technical Paper"
 year: 2025
@@ -58,7 +60,17 @@ Observations focus on practical performance trends rather than isolated benchmar
 
 ---
 
-## Full Paper
+## Read the paper
 
-📄 **Full technical paper (PDF)**  
-*(To be added)*
+1. [Abstract](/publications/technical-papers/continuous-authentication/abstract)
+2. [Problem context](/publications/technical-papers/continuous-authentication/problem-context)
+3. [System architecture](/publications/technical-papers/continuous-authentication/system-architecture)
+4. [Biometric models — physiological](/publications/technical-papers/continuous-authentication/biometric-models-part1)
+5. [Biometric models — behavioral](/publications/technical-papers/continuous-authentication/biometric-models-part2)
+6. [Risk classification and decision logic](/publications/technical-papers/continuous-authentication/risk-classification)
+7. [Results and performance analysis](/publications/technical-papers/continuous-authentication/results-performance-analysis)
+8. [Conclusion and future work](/publications/technical-papers/continuous-authentication/conclusion-and-future-work)
+
+## Citation
+
+> Ghosh, A. (2025). *Deep Learning–Enabled Multimodal Continuous Authentication*. Eigenbytes. https://eigenbytes.com/publications/technical-papers/continuous-authentication/

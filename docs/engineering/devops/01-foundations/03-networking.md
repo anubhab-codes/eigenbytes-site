@@ -173,16 +173,16 @@ ss -tnp | grep :5432          # who is connected to postgres?
 ```mermaid
 graph TD
     Start["Service cannot reach other service"] --> L1{ping 127.0.0.1}
-    L1 -->|fails| OS["Network stack broken\ncheck interface: ip a"]
+    L1 -->|fails| OS["Network stack broken<br/>check interface: ip a"]
     L1 -->|works| L2{ping gateway}
-    L2 -->|fails| LAN["Local network issue\ncheck: ip route, ip a"]
+    L2 -->|fails| LAN["Local network issue<br/>check: ip route, ip a"]
     L2 -->|works| L3{ping 8.8.8.8}
-    L3 -->|fails| Route["Routing or firewall issue\ncheck: iptables, security groups"]
+    L3 -->|fails| Route["Routing or firewall issue<br/>check: iptables, security groups"]
     L3 -->|works| L4{dig google.com}
-    L4 -->|fails| DNS["DNS problem\ncheck: /etc/resolv.conf\ntry: dig @8.8.8.8"]
+    L4 -->|fails| DNS["DNS problem<br/>check: /etc/resolv.conf<br/>try: dig @8.8.8.8"]
     L4 -->|works| L5{nc -zv host port}
-    L5 -->|fails| Port["Port not open\ncheck: ss -tlnp on target\ncheck firewall rules"]
-    L5 -->|works| App["App-level issue\ncheck app logs\ncheck app config"]
+    L5 -->|fails| Port["Port not open<br/>check: ss -tlnp on target<br/>check firewall rules"]
+    L5 -->|works| App["App-level issue<br/>check app logs<br/>check app config"]
 ```
 
 ---

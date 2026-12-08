@@ -14,14 +14,14 @@ This page shows how the tools in this portal connect in a real production enviro
 
 ```mermaid
 graph TD
-    Dev[Developer] -->|git push| AppRepo[App Repository\nGitHub]
-    AppRepo -->|triggers| CI[CI Pipeline\nGitHub Actions]
-    CI -->|build + test| Image[Container Image\npushed to registry]
-    CI -->|update image tag| ConfigRepo[Config Repository\nGitHub]
-    ConfigRepo -->|watched by| ArgoCD[ArgoCD\nin-cluster]
+    Dev[Developer] -->|git push| AppRepo[App Repository<br/>GitHub]
+    AppRepo -->|triggers| CI[CI Pipeline<br/>GitHub Actions]
+    CI -->|build + test| Image[Container Image<br/>pushed to registry]
+    CI -->|update image tag| ConfigRepo[Config Repository<br/>GitHub]
+    ConfigRepo -->|watched by| ArgoCD[ArgoCD<br/>in-cluster]
     ArgoCD -->|applies| Helm[Helm Charts]
     Helm -->|renders to| K8s[Kubernetes Resources]
-    Terraform[Terraform] -->|provisions| Infra[Infrastructure\nEKS cluster, VPC, RDS]
+    Terraform[Terraform] -->|provisions| Infra[Infrastructure<br/>EKS cluster, VPC, RDS]
     Infra --> K8s
 ```
 
@@ -51,7 +51,7 @@ graph LR
 
     subgraph "Config Repository"
         Charts[Helm charts]
-        Values[values/\n  dev.yaml\n  staging.yaml\n  prod.yaml]
+        Values[values/<br/>  dev.yaml<br/>  staging.yaml<br/>  prod.yaml]
     end
 
     CI[GitHub Actions] -->|builds image from| Src

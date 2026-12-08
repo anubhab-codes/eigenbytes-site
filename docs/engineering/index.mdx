@@ -1,0 +1,63 @@
+---
+hide_title: true
+title: Engineering
+sidebar_position: 1
+description: "Applied engineering work across identity, DevOps, and artificial intelligence"
+---
+
+import {DocHero, DocGrid, DocCard, DocNote} from '@site/src/components/DocLanding';
+
+<DocHero
+  eyebrow="Engineering · applied work"
+  title="Engineering notes from systems that had to work."
+  lead="This is my applied engineering work across identity, DevOps, and artificial intelligence — shaped by more than a decade of designing, building, and operating systems in large enterprise environments."
+/>
+
+Rather than focusing on tools or tutorials, these notes capture architectural decisions, trade-offs, and patterns observed across real-world implementations. The emphasis is on what works at scale, what fails under pressure, and how systems evolve over time.
+
+<DocGrid>
+  <DocCard
+    index="Track 01"
+    title="DevOps Engineering"
+    description="A five-phase academy: Linux foundations, source control, containers, Kubernetes, and platform engineering."
+    href="/engineering/devops"
+    meta="5 phases · 20 docs"
+  />
+  <DocCard
+    index="Track 02"
+    title="Reference & Cheatsheets"
+    description="Production architecture diagrams, a cross-layer troubleshooting playbook, and fast lookup sheets for daily work."
+    href="/engineering/devops/reference"
+    meta="9 docs"
+  />
+  <DocCard
+    index="Track 03"
+    title="Technical Papers"
+    description="Long-form research on continuous authentication, identity security, and applied AI."
+    href="/publications/technical-papers"
+    meta="9 parts"
+  />
+  <DocCard
+    index="Track 04"
+    title="Templates & Playbooks"
+    description="Reusable artefacts for framing problems, recording decisions, and sequencing identity migrations."
+    href="/templates"
+    meta="6 templates"
+  />
+</DocGrid>
+
+## What these notes optimize for
+
+<KeyTakeaway>
+  Every concept is introduced through the problem it solves. If you cannot explain why a component exists, you cannot operate it when it fails.
+</KeyTakeaway>
+
+The material spans identity and access management platforms, DevOps and cloud-native operations, and the practical application of artificial intelligence in security and systems engineering.
+
+<Callout type="tip" title="Start where the gap is">
+  If you already operate Linux daily, skip to containers. If you are new to production systems, start with foundations and follow the phases in order. The library is designed to be entered at the level you actually need.
+</Callout>
+
+<DocNote>
+  **A note on depth.** These are not survey articles. Each page aims to leave you able to explain the layer below the one you are working on — because that is the layer that breaks first.
+</DocNote>
