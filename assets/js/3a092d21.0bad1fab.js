@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkeigenbytes=globalThis.webpackChunkeigenbytes||[]).push([[8343],{2287(e){e.exports=JSON.parse('{"name":"docusaurus-plugin-content-docs","id":"templates"}')}}]);
