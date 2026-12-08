@@ -587,3 +587,13 @@ a.header-github-link {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Keep the navbar background tied to the active theme even when Infima's
+   :root declaration is loaded after the custom theme variables. */
+html[data-theme='dark'] .navbar {
+  background: rgba(6, 9, 17, 0.78);
+}
+
+html[data-theme='light'] .navbar {
+  background: rgba(247, 248, 251, 0.82);
+}
