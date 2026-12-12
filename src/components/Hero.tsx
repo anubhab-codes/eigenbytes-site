@@ -96,39 +96,32 @@ export default function Hero() {
     <section className="eb-hero">
       <div className="eb-container eb-hero__grid">
         <div className="eb-hero__copy">
-          <h1 className="eb-hero__name">{profile.name}</h1>
-          <p className="eb-hero__title">Architect. Engineer. Builder.</p>
-
+          <p className="eb-hero__kicker"><span>{profile.name}</span> · AI, Identity &amp; Platform Architect</p>
+          <h1 className="eb-hero__statement">I lead the design of secure AI platforms and enterprise identity systems.</h1>
           <p className="eb-hero__sub">
-            I design and build enterprise platforms across identity, platform engineering and
-            artificial intelligence. My work focuses on solving complex architectural problems and
-            translating them into secure, scalable and operational solutions. I set technical
-            direction, lead engineering teams, and stay hands-on enough to prove the architecture in
-            code.
+            I design the controls that let teams share infrastructure without sharing access,
+            and build the deployment paths that make those controls repeatable.
           </p>
-
-          <p className="eb-hero__specialties">
-            Identity · Platforms · AI Architecture · AI Security
-          </p>
-
-          <div className="eb-hero__links">
-            <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-              <Icon name="ArrowUpRight" size={14} />
-            </a>
-            <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-              <Icon name="ArrowUpRight" size={14} />
-            </a>
-            <Link to="/resume">
-              Résumé
-              <Icon name="ArrowRight" size={14} />
+          <div className="eb-portfolio-actions">
+            <Link className="eb-btn eb-btn--primary" to="#problems">
+              View selected work <Icon name="ArrowRight" size={16} />
             </Link>
+            <Link className="eb-btn eb-btn--ghost" to="/resume">Résumé</Link>
           </div>
         </div>
 
         <div className="eb-hero__visual">
           <IdentityGraph />
+          <span className="eb-hero__graph-mark" aria-hidden="true">
+            <svg viewBox="0 0 72 36" width="72" height="36" fill="none">
+              <path d="M10 18h52M36 18l16-12M36 18l16 12" stroke="currentColor" opacity=".6" />
+              <circle cx="36" cy="18" r="7" fill="currentColor" />
+              <circle cx="10" cy="18" r="3" fill="currentColor" />
+              <circle cx="62" cy="18" r="3" fill="currentColor" />
+              <circle cx="52" cy="6" r="2" fill="currentColor" />
+              <circle cx="52" cy="30" r="2" fill="currentColor" />
+            </svg>
+          </span>
         </div>
       </div>
     </section>

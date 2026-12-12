@@ -13,6 +13,8 @@ export type CaseStudy = {
   impact: string[];
   stack: string[];
   lesson: string;
+  proof?: {decision: string; outcome: string};
+  diagram?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -51,38 +53,61 @@ export const caseStudies: CaseStudy[] = [
       'Governance scales when the domain boundaries are explicit and the system of record is treated as a partner, not an obstacle.',
   },
   {
-    slug: 'containerizing-enterprise-identity',
-    title: 'Containerizing Enterprise Identity Platforms',
-    summary:
-      'Modernizing traditional SailPoint deployments through containerization and automated delivery.',
-    period: 'Platform modernization',
-    tags: ['Platform Engineering', 'Identity'],
-    status: 'Production implementation',
-    role: 'Platform and identity architect',
-    scope: 'Enterprise identity platform · SailPoint deployment modernization',
-    problem:
-      'Traditional SailPoint deployments depended on hand-built servers, environment-specific configuration, and release runbooks that only a few engineers understood. Development, test, and production drifted. Upgrades were high-risk events, and recovering a failed deployment meant rebuilding from documentation rather than redeploying a known artifact.',
+    slug: "containerizing-enterprise-identity",
+    title: "Containerizing Enterprise Identity Platforms",
+    summary: "How I moved SailPoint IdentityIQ onto OpenShift while accounting for shared state, background jobs and predictable peaks in demand.",
+    period: "Platform modernization",
+    tags: [
+      "Platform Engineering",
+      "Identity Governance",
+    ],
+    status: "Development rollout",
+    role: "Platform and identity architect",
+    scope: "SailPoint IdentityIQ · OpenShift deployment design and development rollout",
+    proof: {
+      decision: "Give web traffic, background tasks and data processing distinct resource boundaries while planning capacity around the database they depend on.",
+      outcome: "The development environment gained automated deployment, scheduled scaling and a rollout runbook another engineer could follow.",
+    },
+    problem: "An employee requesting access and a nightly job importing thousands of accounts rely on the same identity platform. Giving the import more capacity could deplete the database connections needed by the web app. Packaging the Java runtime was only one part of moving IdentityIQ to OpenShift.",
     thoughtProcess: [
-      'Containerization is not only packaging the application. The harder problem is packaging the configuration, secrets, upgrade path, and operational knowledge around it.',
-      'I separated the platform into three concerns: an immutable runtime image, externalized configuration and secrets, and a delivery pipeline that promotes the same artifact through environments.',
-      'Stateful identity platforms do not behave like stateless web services. The design had to respect persistence, session handling, connector agents, and safe rollback.',
+      "I mapped which data belonged in the shared database, which files needed persistent storage and which runtime components could be rebuilt from an image.",
+      "I sized interactive and background workloads separately and gave data processing its own resource boundary. For predictable peaks, I could schedule pods in advance, provided the database connection budget could absorb the larger pool.",
+      "I took the design through a compatibility review with SailPoint before treating the deployment pattern as repeatable.",
     ],
     solution: [
-      'Built immutable container images for the identity platform and its supporting services.',
-      'Moved environment configuration and secrets out of images into managed configuration and secret stores.',
-      'Created a delivery pipeline that promotes the same artifact through development, test, and production.',
-      'Defined health checks, startup ordering, persistent storage, and rollback procedures for a stateful platform.',
-      'Documented the operating model so platform engineers could support the stack without relying on individual memory.',
+      "Used a common application runtime with separate web and task pods, an external database, persistent file storage and a separate operating boundary for import and transformation workloads.",
+      "Automated deployment into development and wrote a runbook covering storage, database connectivity, startup, a representative access request and a background task.",
+      "Doubled the targeted pod count for a peak window. To measure the performance effect, compare request latency, database connection use and task completion times under the same workload.",
     ],
     impact: [
-      'Environment differences became visible and deliberate instead of accidental.',
-      'Deployments and recoveries used the same artifact and the same procedure.',
-      'Upgrades became repeatable platform operations rather than bespoke projects.',
-      'The platform team gained a foundation for further automation.',
+      "Engineers could reproduce the development setup and identify the stage at which a rollout failed.",
+      "Operators had a defined place to adjust quotas and access permissions for data processing. The shared database became an explicit part of capacity planning.",
     ],
-    stack: ['Containers', 'CI/CD', 'Configuration as code', 'Secrets management', 'SailPoint'],
-    lesson:
-      'Containerizing a platform is an operating-model change. The image is the easy part.',
+    stack: [
+      "SailPoint IdentityIQ",
+      "OpenShift",
+      "Container workloads",
+      "CI/CD",
+      "Persistent storage",
+    ],
+    lesson: "An extra pod is a capacity change. A shared database still determines how much additional work the platform can do.",
+    diagram: `flowchart TD
+    A[Reviewed release] --> B[Automated deployment]
+    B --> C[IdentityIQ web pods]
+    B --> D[IdentityIQ task pods]
+    U[Employee requests] --> C
+    subgraph App[Application namespace]
+      C
+      D
+    end
+    subgraph Data[Data processing namespace]
+      E[Import and transformation jobs]
+    end
+    E -->|Prepared data| D
+    C --> F[(Shared database)]
+    D --> F
+    D --> G[(Persistent file storage)]
+    H[Scaling schedule] --> C`,
   },
   {
     slug: 'industrializing-identity-engineering',
@@ -118,45 +143,58 @@ export const caseStudies: CaseStudy[] = [
       'Industrialization is not more process. It is fewer, better paths that make the right thing the default.',
   },
   {
-    slug: 'secure-enterprise-ai-platform',
-    title: 'Architecting a Secure Enterprise AI Platform',
-    summary:
-      'Designing the infrastructure, identity, networking and security foundations for enterprise AI adoption.',
-    period: 'Enterprise AI program',
-    tags: ['AI Architecture', 'AI Security'],
-    status: 'Architecture engagement',
-    role: 'AI platform architect',
-    scope: 'Enterprise AI platform · foundation architecture',
-    problem:
-      'AI adoption was happening faster than the platform could support it. Teams were connecting models, data sources, and internal tools through whatever path was available. Identity, network access, secrets, data handling, and monitoring were inconsistent. The enterprise needed an approved way to build AI systems without turning every team into a security exception.',
+    slug: "secure-enterprise-ai-platform",
+    title: "Secure Enterprise AI Platform",
+    summary: "How I designed shared model access while keeping each team’s identity, data permissions and usage accountable.",
+    period: "Enterprise AI program",
+    tags: [
+      "AI Architecture",
+      "AI Security",
+    ],
+    status: "Architecture engagement",
+    role: "AI platform architect · security design lead",
+    scope: "Private Azure AI platform · prompt agents and non-regulated data in the initial scope",
+    proof: {
+      decision: "Authorize calls to shared models at the gateway, and authorize retrieval separately at the service that owns the data.",
+      outcome: "The design gave reviewers a concrete isolation test: an approved model call can succeed while a cross-team data request is denied.",
+    },
+    problem: "Two teams can share a model without sharing documents. A shared endpoint simplifies onboarding, but a single caller identity makes it hard to attribute usage or enforce team-level access. A gateway log also cannot tell you which documents an agent was allowed to read.",
     thoughtProcess: [
-      'The model is not the platform. The durable architecture is the control plane around the model: who can use it, what it can reach, what data it can see, how it is observed, and how access is removed.',
-      'I separated the platform into a shared foundation and tenant-facing services. The foundation provides identity, networking, secrets, policy, and telemetry. Product teams consume approved patterns rather than assembling their own stack.',
-      'Security had to be enforceable at the platform boundary. If every team implements its own guardrails, the enterprise has many policies and no control.',
+      "I led three security design decisions: put model authorization and attribution at the shared gateway, enforce retrieval permissions at the data service, and give platform and application teams explicit ownership boundaries.",
+      "I kept the initial scope to prompt agents and non-regulated data. A broader release would need a fresh review of the runtime, data flows and evidence for approval.",
+      "I included both development and published runtime identities in the access review. A successful development test alone cannot establish what the deployed workload can do.",
     ],
     solution: [
-      'Defined a cloud landing zone with private networking, controlled egress, and segmented environments.',
-      'Established workload and agent identity as the basis for service-to-service and model access.',
-      'Introduced an AI gateway pattern for model access, policy enforcement, and usage telemetry.',
-      'Centralized secrets, key management, and data access controls.',
-      'Provided reference patterns for retrieval, tool use, evaluation, and logging.',
-      'Defined a review path for new AI use cases that reused platform controls instead of creating exceptions.',
+      "Designed a private Azure architecture with team resources in Foundry, shared model deployments behind Azure API Management, and separate access to approved search and storage.",
+      "For a model call, the runtime uses its managed identity; the gateway checks the issuer, audience and application role and records the verified caller, deployment, decision and available token usage.",
+      "For retrieval, the runtime uses the required service-specific authorization. The data service enforces permissions and keeps its own access record. Private endpoints and routing limit reachable destinations.",
+      "Defined shared Terraform modules for common network and gateway controls, with each team’s workload resources and permissions reviewable alongside its application release.",
     ],
     impact: [
-      'Teams gained an approved path from experiment to enterprise deployment.',
-      'Security and identity controls became platform defaults rather than per-project decisions.',
-      'The enterprise could observe AI usage and enforce policy at a consistent boundary.',
-      'The reference architecture created a basis for later agentic AI governance work.',
+      "An onboarding review can check that an approved model call succeeds and is attributed to the correct team.",
+      "The same review can test that an unapproved model deployment is denied.",
+      "Cross-team retrieval can be tested independently, even when the agent has valid model access.",
     ],
     stack: [
-      'Cloud landing zone',
-      'AI gateway',
-      'Workload identity',
-      'Private networking',
-      'Policy as code',
-      'Observability',
+      "Azure Foundry",
+      "Azure API Management",
+      "Managed identities",
+      "Private networking",
+      "Terraform",
+      "Usage attribution",
     ],
-    lesson: 'An AI platform succeeds when the secure path is also the fastest path.',
+    lesson: "Sharing model infrastructure does not require sharing access to data.",
+    diagram: `flowchart TD
+    subgraph Team[Team environment]
+      A[Foundry agent] --> B[Runtime managed identity]
+    end
+    B -->|Token for gateway| C[API Management]
+    C --> D{Caller and model allowed?}
+    D -->|Yes| E[Shared model deployment]
+    D -->|No| F[Deny request]
+    B -->|Service-specific token| G[Team search and storage]
+    C --> H[Usage and decision logs]
+    G --> I[Data access logs]`,
   },
   {
     slug: 'agentic-ai-governance-lifecycle',
