@@ -314,3 +314,30 @@
 @media screen and (max-height: 715px) {
   .eb-resume__sidebar { position: static; }
 }
+
+.eb-resume__studio-link {
+  color: var(--eb-text-soft);
+  display: block;
+  border-radius: 8px;
+  font-size: .86rem;
+  font-weight: 650;
+}
+.eb-resume__studio-link span {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.eb-resume__studio-link span::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-block: .28rem solid transparent;
+  border-inline-start: .42rem solid currentColor;
+}
+.eb-resume__studio-link:hover {
+  color: var(--eb-primary);
+  text-decoration: none;
+}
+.eb-resume__studio-link:hover img { border-color: var(--eb-primary); }
+.eb-resume__aside-art figcaption { margin-top: -.26rem; }
