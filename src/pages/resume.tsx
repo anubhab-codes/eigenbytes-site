@@ -26,6 +26,7 @@ export default function Resume(): ReactNode {
   const portrait = useBaseUrl('/portfolio/anubhab-portrait.jpg');
   const pdf = useBaseUrl(profile.links.resumePdf);
   const illustration = useBaseUrl('/img/resume-off-the-clock.png');
+  const studio = useBaseUrl('/byte-studio/');
 
   return (
     <Layout
@@ -57,7 +58,10 @@ export default function Resume(): ReactNode {
               </a>
             </header>
             <figure className="eb-resume__aside-art">
-              <img src={illustration} alt="Pixel art of a quiet desk and a sleeping engineer" width={560} height={315} loading="lazy" decoding="async" />
+              <a href={studio} className="eb-resume__studio-link">
+                <img src={illustration} alt="" width={560} height={315} loading="lazy" decoding="async" />
+                <span>Play Byte Studio</span>
+              </a>
               <figcaption>Off the clock.</figcaption>
             </figure>
           </div>
