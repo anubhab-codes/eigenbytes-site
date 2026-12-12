@@ -2,20 +2,25 @@ import Link from '@docusaurus/Link';
 import {caseStudies} from '@site/src/data/caseStudies';
 import Icon from './Icon';
 
-export default function CaseStudyGrid() {
+const featuredSlugs = ['secure-enterprise-ai-platform', 'containerizing-enterprise-identity'];
+
+export default function CaseStudyGrid({featured = false}: {featured?: boolean}) {
+  const studies = featured
+    ? featuredSlugs.flatMap((slug) => caseStudies.filter((study) => study.slug === slug))
+    : caseStudies;
   return (
-    <div className="eb-cases">
-      {caseStudies.map((study, index) => (
+    <div className={featured ? "eb-cases eb-portfolio-featured" : "eb-cases"}>
+      {studies.map((study, index) => (
         <Link className="eb-case" to={`/work/${study.slug}`} key={study.slug}>
           <div className="eb-case__top">
             <span className="eb-case__tag">{study.tags.join(' · ')}</span>
             <span className="eb-case__index">
-              {String(index + 1).padStart(2, '0')} / {String(caseStudies.length).padStart(2, '0')}
+              {featured ? study.status : `${String(index + 1).padStart(2, '0')} / ${String(studies.length).padStart(2, '0')}`}
             </span>
           </div>
 
           <h3 className="eb-case__title">{study.title}</h3>
-          <p className="eb-case__outcome">{study.summary}</p>
+          <p className="eb-case__outcome">{featured ? study.proof?.outcome ?? study.summary : study.summary}</p>
 
           <div className="eb-case__foot">
             <span className="eb-case__period">{study.period}</span>

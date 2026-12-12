@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import Mermaid from '@theme/Mermaid';
 import {caseStudies} from '@site/src/data/caseStudies';
 import {profile} from '@site/src/data/profile';
 import Icon from './Icon';
@@ -46,6 +47,12 @@ export default function CaseStudyPage({study}: {study: Study}): ReactNode {
 
           <div className="eb-case-page__layout">
             <article className="eb-case-page__body">
+              {study.proof && (
+                <div className="eb-portfolio-proof">
+                  <p><strong>The decision:</strong> {study.proof.decision}</p>
+                  <p><strong>What it enabled:</strong> {study.proof.outcome}</p>
+                </div>
+              )}
               <section>
                 <h2>The problem</h2>
                 <p>{study.problem}</p>
@@ -65,10 +72,13 @@ export default function CaseStudyPage({study}: {study: Study}): ReactNode {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
+                {study.diagram && (
+                  <div className="eb-portfolio-diagram"><Mermaid value={study.diagram} /></div>
+                )}
               </section>
 
               <section>
-                <h2>The impact</h2>
+                <h2>{study.proof && study.status === 'Architecture engagement' ? 'How to verify the design' : 'The impact'}</h2>
                 <ul>
                   {study.impact.map((item) => (
                     <li key={item}>{item}</li>

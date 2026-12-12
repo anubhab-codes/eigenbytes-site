@@ -6,7 +6,7 @@ export default function BuildingGrid() {
   return (
     <div className="eb-building-grid">
       {initiatives.map((initiative, index) => (
-        <Link className="eb-building-card" to="/building" key={initiative.slug}>
+        <Link className="eb-building-card" to={`/building#${initiative.slug}`} key={initiative.slug}>
           <div className="eb-building-card__top">
             <span>{String(index + 1).padStart(2, '0')}</span>
             <span className="eb-building-card__status">{initiative.status}</span>
@@ -14,7 +14,7 @@ export default function BuildingGrid() {
           <h3>{initiative.title}</h3>
           <p>{initiative.summary}</p>
           <span className="eb-building-card__link">
-            See the work
+            Explore project
             <Icon name="ArrowRight" size={14} />
           </span>
         </Link>

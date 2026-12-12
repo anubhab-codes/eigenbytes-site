@@ -1,0 +1,94 @@
+/* The portfolio front page uses the existing EigenBytes palette and type. */
+.eb-portfolio .eb-hero {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+}
+
+.eb-hero__kicker {
+  margin: 0 0 1rem;
+  color: var(--eb-text-soft);
+  font-size: .9rem;
+}
+
+.eb-hero__kicker span {
+  color: var(--eb-primary);
+  font-weight: 700;
+}
+
+.eb-hero__statement {
+  color: var(--eb-text);
+  font: 700 clamp(2.4rem, 4.35vw, 4.4rem)/1.03 var(--eb-font-display);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+  margin: 0 0 1.1rem;
+}
+
+.eb-portfolio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1.5rem;
+}
+
+.eb-portfolio .eb-section {
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.eb-portfolio .eb-cases.eb-portfolio-featured,
+.eb-portfolio .eb-building-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.eb-portfolio-featured .eb-case__top {
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+}
+
+.eb-portfolio-featured .eb-case__tag,
+.eb-portfolio-featured .eb-case__index,
+.eb-portfolio .eb-building-card__status {
+  font-size: .72rem;
+}
+
+.eb-hero__graph-mark { display: none; }
+
+.eb-portfolio-index__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.eb-portfolio-index__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .45rem;
+  color: var(--eb-text);
+}
+
+.eb-portfolio-proof {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--eb-border);
+  border-inline-start: 3px solid var(--eb-primary);
+  border-radius: .6rem;
+  background: var(--eb-surface);
+  margin: 0 0 1.75rem;
+}
+
+.eb-portfolio-proof p:last-child { margin-bottom: 0; }
+.eb-initiative { scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem); }
+.eb-portfolio-diagram { overflow-x: auto; margin: 1rem 0 1.5rem; }
+
+@media (max-width: 760px) {
+  .eb-portfolio .eb-hero__visual {
+    display: block;
+    margin: 0;
+  }
+  .eb-portfolio .eb-hero__visual > .eb-graph { display: none; }
+  .eb-hero__graph-mark { display: inline-flex; color: var(--eb-primary); }
+  .eb-portfolio .eb-cases.eb-portfolio-featured,
+  .eb-portfolio .eb-building-grid { grid-template-columns: minmax(0, 1fr); }
+}
