@@ -110,10 +110,52 @@ export default function mountPortfolio(root) {
   }
   function requestNav(){if(!scrollQueued){scrollQueued=true;navFrame=requestAnimationFrame(updateNav);}}
   window.addEventListener('scroll',requestNav,{passive:true,signal});window.addEventListener('resize',requestNav,{signal});window.addEventListener('load',requestNav,{signal});requestNav();
+  // Fade sections and rows in as they enter the viewport. Delays stagger the
+  // rows inside a section without holding back the whole page.
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let revealObserver;
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-motion');
+    const targets = [];
+    for (const section of all('.section')) {
+      section.setAttribute('data-reveal', '');
+      targets.push(section);
+      for (const [index, item] of all('.entry', section).entries()) {
+        item.setAttribute('data-reveal', '');
+        item.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 55}ms`);
+      }
+    }
+    for (const foot of all('.foot')) {
+      foot.setAttribute('data-reveal', '');
+      targets.push(foot);
+    }
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-in');
+          for (const item of all('[data-reveal]', entry.target)) item.classList.add('is-in');
+          revealObserver.unobserve(entry.target);
+        }
+      },
+      {threshold: 0.08, rootMargin: '0px 0px -6% 0px'},
+    );
+    for (const target of targets) revealObserver.observe(target);
+  }
+
+  // Ease the pointer glow toward the cursor instead of snapping to it.
   if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
-   let x=0,y=0;window.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{
-    document.documentElement.style.setProperty('--px',x+'px');document.documentElement.style.setProperty('--py',y+'px');pointerFrame=0;
-   });},{passive:true,signal});
+   let targetX=innerWidth*.5,targetY=innerHeight*.2,currentX=targetX,currentY=targetY;
+   const moveGlow=()=>{
+    currentX+=(targetX-currentX)*.12;currentY+=(targetY-currentY)*.12;
+    document.documentElement.style.setProperty('--px',currentX+'px');
+    document.documentElement.style.setProperty('--py',currentY+'px');
+    pointerFrame=Math.abs(targetX-currentX)>.4||Math.abs(targetY-currentY)>.4?requestAnimationFrame(moveGlow):0;
+   };
+   window.addEventListener('pointermove',e=>{
+    targetX=e.clientX;targetY=e.clientY;
+    if(!pointerFrame)pointerFrame=requestAnimationFrame(moveGlow);
+   },{passive:true,signal});
   }
 
   // At high zoom or in a short window, let an oversized rail scroll with the
@@ -129,8 +171,10 @@ export default function mountPortfolio(root) {
   return () => {
     controller.abort();
     railObserver?.disconnect();
+    revealObserver?.disconnect();
     cancelAnimationFrame(navFrame);
     cancelAnimationFrame(pointerFrame);
+    document.documentElement.classList.remove('js-motion');
     document.documentElement.style.removeProperty('--px');
     document.documentElement.style.removeProperty('--py');
     if (dialog.open) dialog.close();

@@ -55,6 +55,7 @@ npm run serve       # serve the built site
 
 ## Gotchas
 
+- The homepage uses the editorial layout in `src/pages/index.tsx`, styled by `static/portfolio/style.css` and `static/portfolio/portfolio.css`. `src/css/home.css` styles the inner pages, not the homepage.
 - `onBrokenLinks` and `onBrokenAnchors` are set to `throw`. Run `npm run build` after content changes.
 - `markdown.hooks.onBrokenMarkdownLinks` is also `throw`.
 - The navbar "Work" link points to `/work`. Docusaurus cannot validate anchors on React pages, so do not link to `/#work`; case-study back links go to `/work`.

@@ -13,7 +13,13 @@ export default function CaseStudyGrid({featured = false}: {featured?: boolean}) 
       {studies.map((study, index) => (
         <Link className="eb-case" to={`/work/${study.slug}`} key={study.slug}>
           <div className="eb-case__top">
-            <span className="eb-case__tag">{study.tags.join(' · ')}</span>
+            <div className="eb-case__tags">
+              {study.tags.map((tag) => (
+                <span className="eb-case__tag" key={tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
             <span className="eb-case__index">
               {featured ? study.status : `${String(index + 1).padStart(2, '0')} / ${String(studies.length).padStart(2, '0')}`}
             </span>

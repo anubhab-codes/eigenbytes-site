@@ -155,18 +155,51 @@ a {
 }
 
 .navbar__link {
+  position: relative;
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--eb-text-soft);
   padding: 6px 10px;
-  border-radius: 8px;
-  transition: background 0.15s ease, color 0.15s ease;
+  border-radius: var(--eb-radius-sm);
+  transition: color var(--eb-dur-fast) ease, background var(--eb-dur-fast) ease;
 }
 
-.navbar__link:hover,
-.navbar__link--active {
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 1px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--eb-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--eb-dur) var(--eb-ease-out);
+}
+
+.navbar__link:hover {
   color: var(--eb-text);
-  background: var(--eb-surface-2);
+  background: transparent;
+}
+
+.navbar__link:hover::after {
+  transform: scaleX(1);
+}
+
+.navbar__link--active {
+  color: var(--eb-primary);
+  background: transparent;
+}
+
+.navbar__link--active::after {
+  transform: scaleX(1);
+}
+
+.navbar__link.navbar-cta::after,
+.navbar__link.header-github-link::after,
+.navbar__link.header-linkedin-link::after {
+  display: none;
 }
 
 .navbar__item.dropdown .navbar__link {
@@ -177,7 +210,7 @@ a {
 .navbar-cta {
   margin-left: 10px;
   padding: 9px 16px !important;
-  border-radius: var(--eb-radius-pill) !important;
+  border-radius: var(--eb-radius-sm) !important;
   background: var(--eb-text);
   color: var(--eb-bg) !important;
   font-weight: 600 !important;
@@ -352,17 +385,19 @@ a.header-github-link {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 20px;
-  border-radius: var(--eb-radius-pill);
+  padding: 11px 18px;
+  border-radius: var(--eb-radius-sm);
   font-family: var(--eb-font-body);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
   line-height: 1;
   text-decoration: none !important;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.16s var(--eb-ease), box-shadow 0.16s ease, background 0.16s ease,
-    border-color 0.16s ease, color 0.16s ease;
+  transition: transform var(--eb-dur) var(--eb-ease-out),
+    box-shadow var(--eb-dur) var(--eb-ease-out),
+    background var(--eb-dur-fast) ease, border-color var(--eb-dur-fast) ease,
+    color var(--eb-dur-fast) ease;
 }
 
 .eb-btn:hover {
@@ -418,11 +453,13 @@ a.header-github-link {
   border-radius: var(--eb-radius);
   padding: 24px;
   box-shadow: var(--eb-shadow-sm);
-  transition: transform 0.18s var(--eb-ease), box-shadow 0.18s ease, border-color 0.18s ease;
+  transition: transform var(--eb-dur) var(--eb-ease-out),
+    box-shadow var(--eb-dur) var(--eb-ease-out),
+    border-color var(--eb-dur) var(--eb-ease-out);
 }
 
 .eb-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: var(--eb-shadow-md);
   border-color: var(--eb-border-strong);
 }
@@ -437,8 +474,8 @@ a.header-github-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
-  border-radius: var(--eb-radius-pill);
+  padding: 5px 10px;
+  border-radius: 6px;
   border: 1px solid var(--eb-border);
   background: var(--eb-surface-2);
   color: var(--eb-text-soft);
@@ -557,6 +594,17 @@ a.header-github-link {
   border-radius: 50%;
   background: #2dd4bf;
   box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+  animation: eb-pulse 3.2s var(--eb-ease-in-out) infinite;
+}
+
+@keyframes eb-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(45, 212, 191, 0);
+  }
 }
 
 @media (max-width: 860px) {
@@ -570,6 +618,113 @@ a.header-github-link {
     grid-template-columns: 1fr;
     gap: 28px;
   }
+}
+
+/* ============================================================
+   Motion
+   ============================================================ */
+
+@keyframes eb-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes eb-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.eb-work__hero,
+.eb-library-page__hero,
+.eb-domain-page__hero,
+.eb-building-page__hero,
+.eb-research-page__hero,
+.eb-about-page__hero,
+.eb-case-page__hero {
+  animation: eb-rise var(--eb-dur-slow) var(--eb-ease-out) backwards;
+}
+
+.eb-cases > *,
+.eb-domains > *,
+.eb-library > *,
+.eb-templates > *,
+.eb-building-grid > *,
+.eb-perspectives > *,
+.eb-domain-list > * {
+  animation: eb-rise var(--eb-dur-slow) var(--eb-ease-out) backwards;
+}
+
+.eb-cases > *:nth-child(1),
+.eb-domains > *:nth-child(1),
+.eb-library > *:nth-child(1),
+.eb-templates > *:nth-child(1),
+.eb-building-grid > *:nth-child(1),
+.eb-perspectives > *:nth-child(1),
+.eb-domain-list > *:nth-child(1) {
+  animation-delay: 60ms;
+}
+
+.eb-cases > *:nth-child(2),
+.eb-domains > *:nth-child(2),
+.eb-library > *:nth-child(2),
+.eb-templates > *:nth-child(2),
+.eb-building-grid > *:nth-child(2),
+.eb-perspectives > *:nth-child(2),
+.eb-domain-list > *:nth-child(2) {
+  animation-delay: 110ms;
+}
+
+.eb-cases > *:nth-child(3),
+.eb-domains > *:nth-child(3),
+.eb-library > *:nth-child(3),
+.eb-templates > *:nth-child(3),
+.eb-building-grid > *:nth-child(3),
+.eb-domain-list > *:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.eb-cases > *:nth-child(4),
+.eb-domains > *:nth-child(4),
+.eb-library > *:nth-child(4),
+.eb-templates > *:nth-child(4),
+.eb-domain-list > *:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.eb-cases > *:nth-child(5),
+.eb-building-grid > *:nth-child(5) {
+  animation-delay: 260ms;
+}
+
+.eb-cases > *:nth-child(6),
+.eb-building-grid > *:nth-child(6) {
+  animation-delay: 310ms;
+}
+
+.theme-doc-markdown {
+  animation: eb-fade var(--eb-dur-slow) var(--eb-ease-out) backwards;
+}
+
+.eb-domain__link svg,
+.eb-building-card__link svg,
+.eb-perspective__link svg,
+.eb-inline-links svg,
+.eb-about-page__links svg {
+  transition: transform var(--eb-dur) var(--eb-ease-out);
+}
+
+.eb-domain:hover .eb-domain__link svg,
+.eb-building-card:hover .eb-building-card__link svg,
+.eb-perspective:hover .eb-perspective__link svg,
+.eb-about-page__links a:hover svg,
+.eb-inline-links a:hover svg {
+  transform: translateX(3px);
 }
 
 /* ============================================================

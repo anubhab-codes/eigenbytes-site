@@ -22,9 +22,10 @@
   font-size: 0.85rem;
   line-height: 1.45;
   color: var(--eb-text-soft);
-  border-radius: 8px;
+  border-radius: 5px;
   padding: 6px 10px;
-  transition: background 0.14s ease, color 0.14s ease;
+  transition: background var(--eb-dur-fast) ease, color var(--eb-dur-fast) ease,
+    box-shadow var(--eb-dur-fast) ease;
 }
 
 .menu__link:hover {
@@ -33,9 +34,10 @@
 }
 
 .menu__link--active:not(.menu__link--sublist) {
-  background: var(--eb-primary-soft);
+  background: linear-gradient(90deg, var(--eb-primary-soft), transparent 82%);
   color: var(--eb-primary);
   font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--eb-primary);
 }
 
 .menu__list-item-collapsible {
@@ -447,11 +449,13 @@ div[class^='codeBlockTitle'] {
   background: var(--eb-surface);
   text-decoration: none !important;
   color: inherit !important;
-  transition: transform 0.18s var(--eb-ease), box-shadow 0.18s ease, border-color 0.18s ease;
+  transition: transform var(--eb-dur) var(--eb-ease-out),
+    box-shadow var(--eb-dur) var(--eb-ease-out),
+    border-color var(--eb-dur) var(--eb-ease-out);
 }
 
 .eb-doc-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: var(--eb-shadow-md);
   border-color: var(--eb-border-strong);
 }
@@ -464,16 +468,17 @@ div[class^='codeBlockTitle'] {
   margin-bottom: 10px;
 }
 
-.eb-doc-card__title {
+.theme-doc-markdown .eb-doc-card__title {
   font-family: var(--eb-font-display);
   font-size: 1rem;
   font-weight: 650;
   letter-spacing: -0.015em;
+  line-height: 1.35;
   margin: 0 0 6px;
   color: var(--eb-text);
 }
 
-.eb-doc-card__desc {
+.theme-doc-markdown .eb-doc-card__desc {
   margin: 0 0 14px;
   font-size: 0.84rem;
   line-height: 1.55;

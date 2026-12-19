@@ -49,13 +49,18 @@
   --eb-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --eb-max: 1200px;
-  --eb-radius-sm: 10px;
-  --eb-radius: 16px;
-  --eb-radius-lg: 22px;
+  --eb-radius-sm: 8px;
+  --eb-radius: 14px;
+  --eb-radius-lg: 18px;
   --eb-radius-pill: 999px;
-  --eb-nav-h: 66px;
+  --eb-nav-h: 64px;
 
   --eb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --eb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --eb-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --eb-dur-fast: 160ms;
+  --eb-dur: 280ms;
+  --eb-dur-slow: 560ms;
 }
 
 [data-theme='dark'] {
