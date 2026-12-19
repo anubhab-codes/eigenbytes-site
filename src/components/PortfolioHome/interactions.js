@@ -113,6 +113,7 @@ export default function mountPortfolio(root) {
   // Fade sections and rows in as they enter the viewport. Delays stagger the
   // rows inside a section without holding back the whole page.
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDesktop = matchMedia('(min-width: 1024px)').matches;
   let revealObserver;
   if (!reducedMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('js-motion');
@@ -122,25 +123,32 @@ export default function mountPortfolio(root) {
       targets.push(section);
       for (const [index, item] of all('.entry', section).entries()) {
         item.setAttribute('data-reveal', '');
-        item.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 55}ms`);
+        item.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 50}ms`);
       }
     }
     for (const foot of all('.foot')) {
       foot.setAttribute('data-reveal', '');
       targets.push(foot);
     }
-    revealObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('is-in');
-          for (const item of all('[data-reveal]', entry.target)) item.classList.add('is-in');
-          revealObserver.unobserve(entry.target);
-        }
-      },
-      {threshold: 0.08, rootMargin: '0px 0px -6% 0px'},
-    );
-    for (const target of targets) revealObserver.observe(target);
+    if (isDesktop) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('is-in');
+            for (const item of all('[data-reveal]', entry.target)) item.classList.add('is-in');
+            revealObserver.unobserve(entry.target);
+          }
+        },
+        {threshold: 0.08, rootMargin: '0px 0px -6% 0px'},
+      );
+      for (const target of targets) revealObserver.observe(target);
+    } else {
+      // Small screens get one quiet load reveal instead of scroll-triggered gaps.
+      requestAnimationFrame(() => {
+        for (const target of all('[data-reveal]')) target.classList.add('is-in');
+      });
+    }
   }
 
   // Ease the pointer glow toward the cursor instead of snapping to it.

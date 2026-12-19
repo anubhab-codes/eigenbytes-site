@@ -265,11 +265,13 @@
   }
   body:has(.eb-resume), .eb-resume {
     background: #fff !important;
+    color: #151515 !important;
     --resume-line: #aaa;
   }
   .eb-resume { padding: 0; }
   .eb-resume :is(h1,h2,h3,p,li,span,a,dt,dd) { color: #151515 !important; }
   .eb-resume__grid { display: block; }
+  .eb-resume__sidebar { position: static; }
   .eb-resume__identity { position: static; margin-bottom: 12pt; }
   .eb-resume__contact { margin-bottom: 0; }
   .eb-resume__contact a { min-height: 0; }

@@ -472,13 +472,24 @@
   box-shadow: var(--eb-shadow-sm);
   transition: transform var(--eb-dur) var(--eb-ease-out),
     box-shadow var(--eb-dur) var(--eb-ease-out),
-    border-color var(--eb-dur) var(--eb-ease-out);
+    border-color var(--eb-dur) var(--eb-ease-out),
+    opacity var(--eb-dur) var(--eb-ease-out);
 }
 
 .eb-case:hover {
   transform: translateY(-2px);
   box-shadow: var(--eb-shadow-md);
-  border-color: var(--eb-border-strong);
+  border-color: rgba(226, 232, 240, 0.22);
+}
+
+@media (min-width: 1024px) {
+  .eb-cases:hover .eb-case {
+    opacity: 0.55;
+  }
+
+  .eb-cases .eb-case:hover {
+    opacity: 1;
+  }
 }
 
 .eb-case__top {
@@ -497,15 +508,14 @@
 }
 
 .eb-case__tag {
-  font-family: var(--eb-font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--eb-font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
   color: var(--eb-primary);
-  padding: 3px 7px;
-  border-radius: 5px;
+  padding: 2px 12px;
+  border-radius: var(--eb-radius-pill);
   background: var(--eb-primary-soft);
-  border: 1px solid rgba(45, 212, 191, 0.16);
   white-space: nowrap;
 }
 
@@ -589,12 +599,13 @@
   padding-top: 18px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--eb-primary);
+  color: var(--eb-text);
   text-decoration: none;
+  transition: color var(--eb-dur) var(--eb-ease-out);
 }
 
 .eb-case__link:hover {
-  color: var(--eb-teal-300);
+  color: var(--eb-primary);
   text-decoration: none;
 }
 
@@ -980,9 +991,9 @@
   overflow: hidden;
   border-radius: var(--eb-radius-lg);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: radial-gradient(800px 360px at 12% -20%, rgba(45, 212, 191, 0.28), transparent 60%),
-    radial-gradient(700px 400px at 96% 120%, rgba(59, 130, 246, 0.22), transparent 60%),
-    #070b14;
+  background: radial-gradient(600px circle at 12% -20%, rgba(29, 78, 216, 0.18), transparent 70%),
+    radial-gradient(600px 360px at 96% 120%, rgba(94, 234, 212, 0.08), transparent 60%),
+    #0f172a;
   color: #ffffff;
   padding: 64px 56px;
 }
@@ -1040,8 +1051,8 @@
 }
 
 .eb-contact .eb-btn--primary {
-  background: #2dd4bf;
-  border-color: #2dd4bf;
+  background: #5eead4;
+  border-color: #5eead4;
   color: #04121a;
 }
 
