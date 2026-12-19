@@ -18,8 +18,8 @@ export default function Home(): ReactNode {
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://eigenbytes.com/" />
         <meta property="og:image" content="https://eigenbytes.com/img/og-default-compressed.png" />
-        <link rel="stylesheet" href="/portfolio/style.css?v=editorial-2" />
-        <link rel="stylesheet" href="/portfolio/portfolio.css?v=editorial-2" />
+        <link rel="stylesheet" href="/portfolio/style.css?v=editorial-3" />
+        <link rel="stylesheet" href="/portfolio/portfolio.css?v=editorial-3" />
       </Head>
       <noscript>
         <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
@@ -36,6 +36,7 @@ export default function Home(): ReactNode {
            <p className="role">Identity &amp; Platform Architect</p></div>
           </div>
           <p className="intro">I design secure identity and AI platforms. I turn unclear problems into simple systems, then build the first version that proves they work.</p>
+          <a className="rail-cta" href="mailto:anubhab.connect@outlook.com">Let’s talk <span aria-hidden="true">↗</span></a>
           <nav className="nav" aria-label="On this page">
            <a href="#about" aria-current="location">About</a>
            <a href="#experience">Experience</a>

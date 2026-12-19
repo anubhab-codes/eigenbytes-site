@@ -186,9 +186,9 @@ const config: Config = {
       attributes: {},
       innerHTML: [
         'html.js-motion .eb-editorial-home main{opacity:0}',
-        'html.js-motion .eb-editorial-home .portrait,html.js-motion .eb-editorial-home .identity-heading>div:last-child,html.js-motion .eb-editorial-home .intro,html.js-motion .eb-editorial-home .nav a,html.js-motion .eb-editorial-home .social li{opacity:0}',
-        'html.js-motion .load-line{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;background:linear-gradient(90deg,transparent,#5eead4,transparent);transform:scaleX(0);transform-origin:left;animation:eb-load-line 1s cubic-bezier(.16,1,.3,1) .05s both}',
-        '@keyframes eb-load-line{0%{transform:scaleX(0);opacity:0}15%{opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}',
+        'html.js-motion .eb-editorial-home .portrait,html.js-motion .eb-editorial-home .identity-heading>div:last-child,html.js-motion .eb-editorial-home .intro,html.js-motion .eb-editorial-home .rail-cta,html.js-motion .eb-editorial-home .nav a,html.js-motion .eb-editorial-home .social li{opacity:0}',
+        'html.js-motion .load-line{position:fixed;top:0;left:0;right:0;height:2px;z-index:100;pointer-events:none;background:linear-gradient(90deg,transparent,#5eead4,transparent);transform:scaleX(0);transform-origin:left;animation:eb-load-line 1.4s cubic-bezier(.4,0,.2,1) .05s both}',
+        '@keyframes eb-load-line{0%{transform:scaleX(0);opacity:0}12%{opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}',
       ].join(''),
     },
     {

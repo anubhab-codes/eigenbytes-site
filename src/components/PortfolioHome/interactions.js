@@ -123,7 +123,7 @@ export default function mountPortfolio(root) {
       targets.push(section);
       for (const [index, item] of all('.entry', section).entries()) {
         item.setAttribute('data-reveal', '');
-        item.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 50}ms`);
+        item.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 70}ms`);
       }
     }
     for (const foot of all('.foot')) {
