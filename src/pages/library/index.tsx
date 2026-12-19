@@ -13,11 +13,11 @@ export default function LibraryIndex(): ReactNode {
         <div className="eb-container">
           <header className="eb-library-page__hero">
             <span className="eb-eyebrow">Architecture &amp; Engineering</span>
-            <h1>The body of technical knowledge behind the work.</h1>
+            <h1>The architecture behind the work.</h1>
             <p>
-              Four domains, organised the way I use them: architecture patterns, design decisions,
-              reference architectures and technical deep dives. The engineering notes remain the
-              underlying reference; this is the architectural view across them.
+              Four domains, organised the way I use them: platform engineering, identity, AI
+              architecture, and AI security. Each holds the patterns, decisions, and reference
+              designs I return to.
             </p>
           </header>
 
@@ -46,9 +46,9 @@ export default function LibraryIndex(): ReactNode {
           <div className="eb-library-page__note">
             <span>Technical reference</span>
             <p>
-              Looking for the implementation-level notes? The{' '}
+              Looking for implementation-level notes? The{' '}
               <Link to="/engineering">engineering library</Link> holds the Linux, container,
-              Kubernetes and platform engineering reference material.
+              Kubernetes, and platform engineering reference material.
             </p>
           </div>
         </div>

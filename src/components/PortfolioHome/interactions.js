@@ -3,21 +3,21 @@ const stories={
   title:'Secure Enterprise AI Platform',kind:'Case study · Architecture engagement',
   lead:'Two teams can use the same model without giving their agents access to the same documents.',
   sections:[
-   ['The problem','A common model endpoint makes onboarding easier. With one caller identity, the platform loses team-level attribution, and a gateway log can’t show which data an agent could read.'],
-   ['My thought process','I led three security decisions: put model access and attribution at the gateway, put retrieval permissions at the service holding the data, and make platform and application teams accountable for separate parts of the environment. I scoped the first design to prompt agents and non-regulated data.'],
-   ['The solution','I designed private Azure connectivity, shared models behind API Management, and retrieval permissions attached to each published workload identity. Terraform modules defined the platform controls while application teams kept their configuration reviewable in their own repositories.'],
-   ['What the design enabled','Reviewers could test whether a model call is approved and attributed correctly, then independently test whether the same agent is denied access to another team’s search data.']
+   ['The problem','A shared model endpoint makes onboarding easy. But when every caller uses one identity, the platform cannot tell which team made a call or which data an agent could read.'],
+   ['My thought process','I made three decisions: put model access and attribution at the gateway, put retrieval permissions with the service that holds the data, and give platform and application teams separate responsibilities. I limited the first design to prompt-based agents and non-regulated data.'],
+   ['The solution','I designed private Azure connectivity, shared models behind API Management, and retrieval permissions tied to each workload identity. Terraform defined the platform controls; application teams kept their configuration in their own repositories.'],
+   ['What the design enabled','Reviewers can test whether a model call is approved and attributed to the right team. They can also test that the same agent is denied access to another team’s search data.']
   ],labels:['Published agent','AI gateway','Shared model','Approved data'],diagram:'The agent has separate authorization paths for model use and data retrieval.',
   href:'/work/secure-enterprise-ai-platform'
  },
  identity:{
   title:'Containerizing Enterprise Identity Platforms',kind:'Case study · Development rollout',
-  lead:'Moving a stateful SailPoint IdentityIQ deployment onto OpenShift without treating background jobs like web requests.',
+  lead:'Moving SailPoint IdentityIQ to OpenShift without treating background jobs like web requests.',
   sections:[
-   ['The problem','An employee requesting access and a nightly import share the same identity platform and database. Adding import capacity can consume the database connections that interactive requests need.'],
-   ['My thought process','I mapped persistent state, sized interactive and background workloads separately, and reviewed the pattern with SailPoint. For predictable peaks, scaling pods in advance still had to fit the database connection budget.'],
-   ['The solution','I designed a common runtime with distinct web and task pods, external storage and a separate namespace for data processing. I automated development deployment and wrote a runbook that walks engineers through connectivity, startup and representative requests and tasks.'],
-   ['Impact and benefits','The team could reproduce the development environment and pinpoint which stage of a rollout failed. A scheduled peak window doubled the targeted pod count; that was a capacity change, not a measured improvement in latency.']
+   ['The problem','An employee requesting access and a nightly import share the same platform and database. Adding import capacity can take database connections away from interactive requests.'],
+   ['My thought process','I mapped persistent state, sized interactive and background workloads separately, and reviewed the pattern with SailPoint. Scaling pods in advance still had to fit the database connection budget.'],
+   ['The solution','I designed one runtime with separate web and task pods, external storage, and a separate namespace for data processing. I automated development deployment and wrote a runbook for connectivity, startup, and representative requests and tasks.'],
+   ['Impact and benefits','The team could reproduce the development environment and see which stage of a rollout failed. A scheduled peak window doubled the target pod count. That was a capacity change, not a measured latency improvement.']
   ],labels:['Reviewed release','Web pods','Shared database','Task pods'],diagram:'The same revision reaches independently managed web and task pods, with shared database capacity planned explicitly.',
   href:'/work/containerizing-enterprise-identity'
  },
@@ -25,10 +25,10 @@ const stories={
   title:'Orchestra',kind:'Current build · Working prototype',
   lead:'Follow an AI use case from the person who proposed it to the agent running in the cloud.',
   sections:[
-   ['The problem','A team approves one assistant. Later, an operator discovers a second agent in the same cloud project. The inventory can say it exists; the approval record explains what the team intended. Neither answers the question alone.'],
-   ['The design decision','I start with the use case, which can lead to several agents. Owners, approvals and the agreed design stay together so discovery can flag resources that don’t match and operators can investigate.'],
-   ['What’s working','I deployed a prototype with single sign-on, Azure integration, inventory, compliance assessments and monitoring. Its demonstration combines cloud data and sample scenarios.'],
-   ['What’s next','Connect the approval to a deployment pipeline and record resource identifiers automatically, so an operator can trace a running agent to the exact change that created it.']
+   ['The problem','A team approves one assistant. Later, an operator finds a second agent in the same cloud project. The inventory says it exists; the approval record says what the team intended. Neither answers the question alone.'],
+   ['The design decision','I start with the use case, which can lead to several agents. Owners, approvals, and the agreed design stay together. Discovery can then flag resources that do not match, and operators can investigate.'],
+   ['What’s working','I deployed a prototype with single sign-on, Azure integration, inventory, compliance checks, and monitoring. The demo combines cloud data with sample scenarios.'],
+   ['What’s next','Connect approval to the deployment pipeline and record resource identifiers automatically, so an operator can trace a running agent to the change that created it.']
   ],labels:['Use case','Approval','Onboarding','Cloud discovery'],diagram:'Cloud discovery is compared with agreed onboarding so an unmatched resource can be investigated.',
   href:'/building#orchestra'
  },
@@ -36,9 +36,9 @@ const stories={
   title:'Nexus Protocol',kind:'Current build · Architecture concept',
   lead:'An agent can describe the action it wants without holding the credentials needed to perform it.',
   sections:[
-   ['The problem','An agent might call a model as itself and read a ticket on behalf of a person. Keeping every provider’s credentials and authentication logic in the agent makes changes harder and blurs the ownership boundary.'],
-   ['The design decision','The calling context determines whether the action is agent-owned or delegated. Failed delegation must end the request. Falling back to a more powerful service account could expose data the user cannot see.'],
-   ['The proposal','A proxy receives an action and an approved connection reference. Nexus Authority checks the caller, context and action before issuing scoped, short-lived permission. The proxy handles the downstream token.'],
+   ['The problem','An agent might call a model as itself and read a ticket on behalf of a person. Keeping every provider’s credentials and authentication logic inside the agent makes changes harder and blurs ownership.'],
+   ['The design decision','The calling context decides whether an action is agent-owned or delegated. A failed delegation must end the request. Falling back to a more powerful service account could expose data the user cannot see.'],
+   ['The proposal','A proxy receives an action and an approved connection reference. Nexus Authority checks the caller, context, and action, then issues scoped, short-lived permission. The proxy handles the downstream token.'],
    ['What I want to prove','Prototype an agent-only model call and a delegated ticket read. Verify that a denied user stays denied, tokens stay out of responses and logs, and measure how long revocation takes when the provider token is already active.']
   ],labels:['Agent request','Nexus proxy','Provider API','Nexus Authority'],diagram:'The proxy checks scoped permission with Nexus Authority before calling the provider with the permitted downstream identity.',
   href:'/building#nexus-protocol'

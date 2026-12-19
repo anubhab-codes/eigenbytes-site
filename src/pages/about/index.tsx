@@ -21,11 +21,9 @@ export default function About(): ReactNode {
             <span className="eb-eyebrow">About</span>
             <h1>Architect. Engineer. Builder.</h1>
             <p>
-              I design and build enterprise platforms across identity, platform engineering and
-              artificial intelligence. My work focuses on solving complex architectural problems
-              and translating them into secure, scalable and operational solutions. I set technical
-              direction, lead engineering teams, and stay hands-on enough to prove the architecture
-              in code.
+              I design and build enterprise platforms across identity, platform engineering, and AI.
+              I turn complex problems into secure, scalable systems, set technical direction, and
+              stay hands-on enough to prove the architecture in code.
             </p>
             <div className="eb-about-page__links">
               <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">

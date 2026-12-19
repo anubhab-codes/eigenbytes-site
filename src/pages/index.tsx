@@ -3,7 +3,7 @@ import Head from '@docusaurus/Head';
 import mountPortfolio from '@site/src/components/PortfolioHome/interactions';
 
 const title = 'Anubhab Ghosh | Identity & Platform Architect';
-const description = 'An architect who builds secure enterprise identity, platforms, and AI systems.';
+const description = 'Identity and AI platform architecture. Selected work, research, and engineering notes.';
 
 export default function Home(): ReactNode {
   const root = useRef<HTMLDivElement>(null);
@@ -18,18 +18,13 @@ export default function Home(): ReactNode {
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://eigenbytes.com/" />
         <meta property="og:image" content="https://eigenbytes.com/img/og-default-compressed.png" />
-        <link rel="stylesheet" href="/portfolio/style.css?v=editorial" />
-        <link rel="stylesheet" href="/portfolio/portfolio.css?v=editorial" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion')}",
-          }}
-        />
+        <link rel="stylesheet" href="/portfolio/style.css?v=editorial-2" />
+        <link rel="stylesheet" href="/portfolio/portfolio.css?v=editorial-2" />
       </Head>
       <noscript>
         <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
       </noscript>
+      <div className="load-line" aria-hidden="true" />
       <div className="eb-editorial-home" ref={root}>
         <a className="skip" href="#about">Skip to content</a><div className="glow" aria-hidden="true"></div>
         <div className="frame" id="top">
@@ -40,11 +35,11 @@ export default function Home(): ReactNode {
            <div><h1><a href="#top">Anubhab Ghosh</a></h1>
            <p className="role">Identity &amp; Platform Architect</p></div>
           </div>
-          <p className="intro">I’m an architect who builds. I bring clarity to ambiguous problems and design for what comes next.</p>
+          <p className="intro">I design secure identity and AI platforms. I turn unclear problems into simple systems, then build the first version that proves they work.</p>
           <nav className="nav" aria-label="On this page">
            <a href="#about" aria-current="location">About</a>
            <a href="#experience">Experience</a>
-           <a href="#problems-solved">Problems Solved</a>
+           <a href="#problems-solved">Work</a>
            <a href="#projects">Projects</a>
            <a href="#research">Writing</a>
           </nav>
@@ -59,24 +54,24 @@ export default function Home(): ReactNode {
         <main id="content">
          <section data-reveal="" className="section about" id="about" tabIndex={-1} aria-labelledby="about-title">
           <h2 className="section-title" id="about-title">About</h2>
-          <p>When an engineering problem is ambiguous, I make it clear enough to act on. Then I build a solution that works today and leaves room for the next few changes, so the team doesn’t have to start over. I move fastest when the work involves <strong>identity, platforms, or AI</strong>.</p>
-          <p>At <strong>Deloitte</strong>, I work on enterprise AI platforms and the security that makes them usable. One design choice I led: teams can share an AI model without giving their agents access to each other’s documents. I’m also building <button className="inline-open" data-open="orchestra">Orchestra</button> to help teams see whether the agents running in Azure match what they approved.</p>
+          <p>Most identity and AI problems are not tool problems. They are about boundaries: who owns a decision, what data can move, and what happens when something fails. I make those boundaries clear, then design the simplest architecture that holds.</p>
+          <p>At <strong>Deloitte</strong>, I work on enterprise AI platforms and the security that makes them usable. One design choice I led lets teams share an AI model without giving their agents access to each other’s documents. I’m also building <button className="inline-open" data-open="orchestra">Orchestra</button> to show whether the agents running in Azure match what a team approved.</p>
          </section>
          <section data-reveal="" className="section" id="experience" aria-labelledby="experience-title">
           <span id="journey" className="eb-legacy-home-anchor" aria-hidden="true" />
           <h2 className="section-title" id="experience-title">Experience</h2>
           <ol className="timeline rows">
-           <li data-reveal="" className="entry"><span className="meta">2025 — Present</span><div><h3>Security architecture and AI platform leadership · Deloitte</h3><p>Lead architecture work spanning secure enterprise AI platforms, workload identity, and engineering adoption. Design shared controls that platform teams can operate and application teams can build on.</p><div className="tags"><span>AI Architecture</span><span>AI Security</span><span>Azure</span></div></div></li>
-           <li data-reveal="" className="entry"><span className="meta">2011 — 2024</span><div><h3>Enterprise identity and engineering modernization · TCS</h3><p>Worked across enterprise identity, governance, and platform modernization. Turned deployment runbooks and repeated identity changes into reproducible delivery patterns for engineering teams.</p><div className="tags"><span>Identity Governance</span><span>Platform Engineering</span><span>CI/CD</span></div></div></li>
+           <li data-reveal="" className="entry"><span className="meta">2025 — Present</span><div><h3>Security architecture and AI platform leadership · Deloitte</h3><p>Lead architecture for secure AI platforms and workload identity. I design shared controls that platform teams can run and product teams can build on.</p><div className="tags"><span>AI Architecture</span><span>AI Security</span><span>Azure</span></div></div></li>
+           <li data-reveal="" className="entry"><span className="meta">2011 — 2024</span><div><h3>Enterprise identity and engineering modernization · TCS</h3><p>Modernized enterprise identity and delivery. Turned one-off runbooks into repeatable patterns for identity change and platform deployment.</p><div className="tags"><span>Identity Governance</span><span>Platform Engineering</span><span>CI/CD</span></div></div></li>
           </ol>
           <a className="text-link" href="/resume">View full résumé</a>
          </section>
          <section data-reveal="" className="section" id="problems-solved" aria-labelledby="problems-title">
           <span id="problems" className="eb-legacy-home-anchor" aria-hidden="true" />
-          <h2 className="section-title" id="problems-title">Problems Solved</h2>
+          <h2 className="section-title" id="problems-title">Selected work</h2>
           <ol className="rows">
-           <li data-reveal="" className="entry project"><img src="/portfolio/secure.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="secure">Secure Enterprise AI Platform</button></h3><p>Shared model access with separate team data permissions. Reviewers could test that an allowed model call didn’t also grant cross-team retrieval.</p><div className="tags"><span>Azure</span><span>AI Gateway</span><span>Managed Identity</span></div></div></li>
-           <li data-reveal="" className="entry project"><img src="/portfolio/identity.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="identity">Containerizing Enterprise Identity Platforms</button></h3><p>Moved SailPoint IdentityIQ onto OpenShift, with isolated workloads, repeatable development deploys, and scheduled capacity for predictable peaks.</p><div className="tags"><span>SailPoint IdentityIQ</span><span>OpenShift</span><span>CI/CD</span></div></div></li>
+           <li data-reveal="" className="entry project"><img src="/portfolio/secure.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="secure">Secure Enterprise AI Platform</button></h3><p>Shared model access with separate team permissions. Reviewers can prove that an allowed model call cannot reach another team’s data.</p><div className="tags"><span>Azure</span><span>AI Gateway</span><span>Managed Identity</span></div></div></li>
+           <li data-reveal="" className="entry project"><img src="/portfolio/identity.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="identity">Containerizing Enterprise Identity Platforms</button></h3><p>Moved SailPoint IdentityIQ to OpenShift with isolated workloads, repeatable deploys, and capacity that holds at peak.</p><div className="tags"><span>SailPoint IdentityIQ</span><span>OpenShift</span><span>CI/CD</span></div></div></li>
           </ol>
           <a className="text-link" href="/work">View all case studies</a>
          </section>
@@ -84,21 +79,21 @@ export default function Home(): ReactNode {
           <span id="building" className="eb-legacy-home-anchor" aria-hidden="true" />
           <h2 className="section-title" id="projects-title">Projects</h2>
           <ol className="rows">
-           <li data-reveal="" className="entry project"><img src="/portfolio/orchestra.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="orchestra">Orchestra</button></h3><p>A working prototype that connects the AI use case a team approved with the agents running in Azure.</p><div className="tags"><span>Working Prototype</span><span>AI Governance</span></div></div></li>
-           <li data-reveal="" className="entry project"><img src="/portfolio/nexus.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="nexus">Nexus Protocol</button></h3><p>An architecture concept for agents to request specific actions without holding provider credentials or assuming a user’s identity.</p><div className="tags"><span>Architecture Concept</span><span>Agent Identity</span></div></div></li>
+           <li data-reveal="" className="entry project"><img src="/portfolio/orchestra.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="orchestra">Orchestra</button></h3><p>A working prototype that shows whether the agents running in Azure match the AI use case a team approved.</p><div className="tags"><span>Working Prototype</span><span>AI Governance</span></div></div></li>
+           <li data-reveal="" className="entry project"><img src="/portfolio/nexus.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="nexus">Nexus Protocol</button></h3><p>A design for agents to request specific actions without holding cloud credentials or impersonating a user.</p><div className="tags"><span>Architecture Concept</span><span>Agent Identity</span></div></div></li>
           </ol>
          </section>
          <section data-reveal="" className="section" id="research" aria-labelledby="research-title">
           <span id="architecture" className="eb-legacy-home-anchor" aria-hidden="true" /><span id="perspectives" className="eb-legacy-home-anchor" aria-hidden="true" />
-          <h2 className="section-title" id="research-title">Research &amp; writing</h2>
+          <h2 className="section-title" id="research-title">Writing</h2>
           <ol className="rows writing">
-           <li data-reveal="" className="entry"><span className="meta">2025 · Thesis</span><div><h3><a href="/publications/technical-papers/continuous-authentication">Multimodal Continuous Authentication</a></h3><p>How behavioural and physiological signals can support continuous authentication after sign-in.</p></div></li>
+           <li data-reveal="" className="entry"><span className="meta">2025 · Thesis</span><div><h3><a href="/publications/technical-papers/continuous-authentication">Multimodal Continuous Authentication</a></h3><p>How behaviour and physiology can keep authentication continuous after sign-in.</p></div></li>
            <li data-reveal="" className="entry"><span className="meta">Perspective</span><div><h3><a href="/perspectives/why-identity-must-be-foundational-to-agentic-ai">Why identity must be foundational to agentic AI</a></h3></div></li>
            <li data-reveal="" className="entry"><span className="meta">Perspective</span><div><h3><a href="/perspectives/why-enterprise-ai-governance-is-an-architecture-problem">Why enterprise AI governance is an architecture problem</a></h3></div></li>
           </ol>
           <a className="text-link" href="/library">Explore the engineering library</a>
          </section>
-         <footer data-reveal="" className="foot"><p>EigenBytes is my home for architecture work, research, and engineering notes.</p><a href="#top">Back to top</a></footer>
+         <footer data-reveal="" className="foot"><p>Notes on identity, AI platforms, and the architecture that connects them.</p><a href="#top">Back to top</a></footer>
         </main>
         </div>
         <dialog className="detail" id="detail" aria-labelledby="detail-title">

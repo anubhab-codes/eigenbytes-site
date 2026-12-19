@@ -22,7 +22,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'microservices-identity-governance',
     title: 'Microservices-based Identity Governance',
     summary:
-      'Designing an IGA solution for a global publishing enterprise using a microservices-based architecture.',
+      'Rebuilding identity governance for a global publisher as independent services.',
     period: '2017–2018',
     tags: ['Identity Architecture'],
     status: 'Production implementation',
@@ -55,7 +55,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "containerizing-enterprise-identity",
     title: "Containerizing Enterprise Identity Platforms",
-    summary: "How I moved SailPoint IdentityIQ onto OpenShift while accounting for shared state, background jobs and predictable peaks in demand.",
+    summary: "Moving SailPoint IdentityIQ to OpenShift without treating background jobs like web requests.",
     period: "Platform modernization",
     tags: [
       "Platform Engineering",
@@ -112,7 +112,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'industrializing-identity-engineering',
     title: 'Industrializing Identity Engineering',
-    summary: 'Designing automated, governed and repeatable identity change delivery.',
+    summary: 'Making identity change automated, governed, and repeatable.',
     period: 'Engineering transformation',
     tags: ['DevSecOps', 'Engineering Transformation'],
     status: 'Production implementation',
@@ -145,7 +145,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "secure-enterprise-ai-platform",
     title: "Secure Enterprise AI Platform",
-    summary: "How I designed shared model access while keeping each team’s identity, data permissions and usage accountable.",
+    summary: "Shared model access with separate team identities, data permissions, and usage attribution.",
     period: "Enterprise AI program",
     tags: [
       "AI Architecture",
@@ -200,7 +200,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'agentic-ai-governance-lifecycle',
     title: 'Governance Across the Agentic AI Lifecycle',
     summary:
-      'Designing a governed journey from AI use-case ideation to deployment and continuous monitoring.',
+      'A governed path from AI use-case idea to deployment and monitoring.',
     period: 'Architecture research',
     tags: ['AI Governance', 'Platform Architecture'],
     status: 'Architecture prototype',
@@ -234,7 +234,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'continuous-compliance-graph-intelligence',
     title: 'Continuous Compliance through Graph Intelligence',
     summary:
-      'Exploring how compliance graphs and agentic intelligence can move enterprises from reactive assessments towards proactive governance.',
+      'Using compliance graphs and agentic AI to move from reactive assessments to continuous governance.',
     period: 'Applied research',
     tags: ['Applied AI', 'Security Innovation'],
     status: 'Applied research / prototype',
