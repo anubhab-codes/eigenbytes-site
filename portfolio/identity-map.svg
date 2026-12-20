@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" role="img" font-family="Inter, system-ui, -apple-system, sans-serif" aria-label="Containerizing Enterprise Identity Platforms: one reviewed release deploys web pods, task pods and data processing with separate resource boundaries while sharing a database with an explicit connection budget.">
+  <title>Containerizing Enterprise Identity Platforms: one reviewed release deploys web pods, task pods and data processing with separate resource boundaries while sharing a database with an explicit connection budget.</title>
+  <style>
+    .pulse { animation: pulse 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .78; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } .flow-dot { display: none; } }
+  </style>
+  <rect width="360" height="460" rx="10" fill="#111e31"/>
+  <path d="M0 60H360M0 120H360M0 180H360M0 240H360M0 300H360M0 360H360M0 420H360M60 0V460M120 0V460M180 0V460M240 0V460M300 0V460" stroke="#203349" stroke-width=".7" opacity=".4"/>
+  <text x="20" y="21" font-size="8.5" letter-spacing="1.1" fill="#5eead4" font-weight="600">OPENSHIFT  ·  SEPARATE WORKLOADS</text>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 7 3.5 0 7Z" fill="#6ca1b4"/></marker>
+    <marker id="arrow-red" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 7 3.5 0 7Z" fill="#d88b8b"/></marker>
+  </defs>
+  <rect x="16" y="36" width="328" height="46" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="180.0" y="56" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">Reviewed release</text>
+  <text x="180.0" y="72" text-anchor="middle" font-size="9" fill="#94a3b8">one revision</text>
+  <rect x="16" y="100" width="328" height="46" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="180.0" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">Automated deploy</text>
+  <text x="180.0" y="136" text-anchor="middle" font-size="9" fill="#94a3b8">CI/CD pipeline</text>
+  <rect x="10" y="166" width="340" height="214" rx="12" fill="none" stroke="#2c4b63" stroke-width="1" stroke-dasharray="5 5"/>
+  <text x="20" y="184" text-anchor="start" font-size="8.2" fill="#5eead4">OPENSHIFT CLUSTER</text>
+  <rect x="24" y="196" width="146" height="50" rx="8" fill="#172b40" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="97.0" y="216" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">Web pods</text>
+  <text x="97.0" y="232" text-anchor="middle" font-size="9" fill="#94a3b8">employee requests</text>
+  <rect x="190" y="196" width="146" height="50" rx="8" fill="#172b40" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="263.0" y="216" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">Task pods</text>
+  <text x="263.0" y="232" text-anchor="middle" font-size="9" fill="#94a3b8">background jobs</text>
+  <rect x="24" y="262" width="146" height="50" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="97.0" y="282" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">Data processing</text>
+  <text x="97.0" y="298" text-anchor="middle" font-size="9" fill="#94a3b8">import · transform</text>
+  <rect x="190" y="262" width="146" height="50" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="263.0" y="282" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">Persistent storage</text>
+  <text x="263.0" y="298" text-anchor="middle" font-size="9" fill="#94a3b8">stateful files</text>
+  <rect class="pulse" x="24" y="328" width="312" height="46" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="180.0" y="348" text-anchor="middle" font-size="12" font-weight="600" fill="#e2e8f0">Shared database</text>
+  <text x="180.0" y="364" text-anchor="middle" font-size="9" fill="#94a3b8">connection budget</text>
+  <path d="M180 82V100" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M180 146V170H97V196" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M180 146V170H263V196" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M97 262V254H263V246" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M24 221H16V351H24" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M336 221H344V351H336" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M263 246V262" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <circle class="flow-dot" r="2.4" fill="#5eead4" opacity=".9"><animateMotion dur="4.4s" begin="0s" repeatCount="indefinite" path="M180 146V170H97V196"/></circle>
+  <circle class="flow-dot" r="2.4" fill="#5eead4" opacity=".9"><animateMotion dur="4.4s" begin="1.4s" repeatCount="indefinite" path="M180 146V170H263V196"/></circle>
+  <circle class="flow-dot" r="2.4" fill="#5eead4" opacity=".9"><animateMotion dur="4.4s" begin="2.8s" repeatCount="indefinite" path="M24 221H16V351H24"/></circle>
+  <text x="139" y="162" text-anchor="middle" font-size="7.2" fill="#94a3b8">deploy</text>
+
+  <text x="20" y="446" font-size="8.2" fill="#64748b">Separate pod boundaries do not create separate database capacity.</text>
+</svg>
