@@ -717,3 +717,18 @@ main {
     margin-top: 32px;
   }
 }
+
+/* Keep the homepage experience compact enough to read in one pass. */
+.timeline {
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    margin-bottom: 96px;
+  }
+
+  .section.about {
+    margin-bottom: 56px;
+  }
+}
