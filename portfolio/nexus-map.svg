@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" role="img" font-family="Inter, system-ui, -apple-system, sans-serif" aria-label="Nexus Protocol flow: an agent sends a connection reference and action to a proxy, the Nexus Authority checks caller and user context, and a scoped downstream token is used only inside the proxy.">
+  <title>Nexus Protocol flow: an agent sends a connection reference and action to a proxy, the Nexus Authority checks caller and user context, and a scoped downstream token is used only inside the proxy.</title>
+  <rect width="360" height="420" rx="10" fill="#111e31"/>
+  <path d="M0 60H360M0 120H360M0 180H360M0 240H360M0 300H360M0 360H360M60 0V420M120 0V420M180 0V420M240 0V420M300 0V420" stroke="#203349" stroke-width=".7" opacity=".45"/>
+  <text x="20" y="21" font-size="8.5" letter-spacing="1.1" fill="#5eead4" font-weight="600">SCOPED ACTION  ·  NO STANDING CREDENTIALS</text>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 7 3.5 0 7Z" fill="#6ca1b4"/></marker></defs>
+  <rect x="28" y="34" width="204" height="52" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="130.0" y="56" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">Agent</text>
+  <text x="130.0" y="73" text-anchor="middle" font-size="9.5" fill="#94a3b8">connection ID + action</text>
+  <rect x="28" y="108" width="204" height="52" rx="8" fill="#172b40" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="130.0" y="130" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">Nexus proxy</text>
+  <text x="130.0" y="147" text-anchor="middle" font-size="9.5" fill="#94a3b8">no standing credentials</text>
+  <rect x="28" y="182" width="204" height="52" rx="8" fill="#172b40" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="130.0" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">Nexus Authority</text>
+  <text x="130.0" y="221" text-anchor="middle" font-size="9.5" fill="#94a3b8">caller · user · action</text>
+  <rect x="28" y="256" width="204" height="52" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="130.0" y="278" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">Identity provider</text>
+  <text x="130.0" y="295" text-anchor="middle" font-size="9.5" fill="#94a3b8">scoped, short-lived token</text>
+  <rect x="28" y="334" width="204" height="52" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="130.0" y="356" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">Target API</text>
+  <text x="130.0" y="373" text-anchor="middle" font-size="9.5" fill="#94a3b8">ticket · model · service</text>
+  <rect x="250" y="182" width="90" height="52" rx="8" fill="#2a2113" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="295.0" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fde68a">Deny</text>
+  <text x="295.0" y="221" text-anchor="middle" font-size="9.5" fill="#d6b36a">stop</text>
+  <path d="M130 86V108" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M130 160V182" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M130 234V256" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M130 308V334" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M232 208H250" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="137" y="101" text-anchor="middle" font-size="7.5" fill="#94a3b8">request</text>
+  <text x="137" y="175" text-anchor="middle" font-size="7.5" fill="#94a3b8">check</text>
+  <text x="137" y="249" text-anchor="middle" font-size="7.5" fill="#94a3b8">allowed</text>
+  <text x="137" y="323" text-anchor="middle" font-size="7.2" fill="#94a3b8">delegated token</text>
+
+  <text x="20" y="408" font-size="8.2" fill="#64748b">The proxy holds the downstream token; the agent never receives it.</text>
+</svg>
