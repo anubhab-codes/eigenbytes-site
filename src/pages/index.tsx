@@ -18,8 +18,8 @@ export default function Home(): ReactNode {
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://eigenbytes.com/" />
         <meta property="og:image" content="https://eigenbytes.com/img/og-default-compressed.png" />
-        <link rel="stylesheet" href="/portfolio/style.css?v=editorial-5" />
-        <link rel="stylesheet" href="/portfolio/portfolio.css?v=editorial-5" />
+        <link rel="stylesheet" href="/portfolio/style.css?v=editorial-7" />
+        <link rel="stylesheet" href="/portfolio/portfolio.css?v=editorial-7" />
       </Head>
       <noscript>
         <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
@@ -82,8 +82,34 @@ export default function Home(): ReactNode {
           <span id="building" className="eb-legacy-home-anchor" aria-hidden="true" />
           <h2 className="section-title" id="projects-title">Projects</h2>
           <ol className="rows">
-           <li data-reveal="" className="entry project"><img src="/portfolio/orchestra.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="orchestra">Orchestra</button></h3><p>A working prototype that shows whether the agents running in Azure match the AI use case a team approved.</p><div className="tags"><span>Working Prototype</span><span>AI Governance</span></div></div></li>
-           <li data-reveal="" className="entry project"><img src="/portfolio/nexus.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="nexus">Nexus Protocol</button></h3><p>A design for agents to request specific actions without holding cloud credentials or impersonating a user.</p><div className="tags"><span>Architecture Concept</span><span>Agent Identity</span></div></div></li>
+           <li data-reveal="" className="entry project project-detail">
+            <img src="/portfolio/orchestra-map.svg" alt="Orchestra flow: an approved use case becomes agents and identities, runs in Azure, and is compared with cloud discovery to find matched or unmatched resources." width="360" height="420" loading="lazy" />
+            <div className="project-copy">
+             <div className="project-title-row"><span className="project-status">Working prototype</span><h3><button className="title-link" data-open="orchestra">Orchestra</button></h3></div>
+             <p>Connects an approved AI use case to the agents actually running in Azure.</p>
+             <ul className="project-points">
+              <li><strong>One record.</strong> The use case, its agents, identities, and data stay together.</li>
+              <li><strong>Two views.</strong> Cloud discovery is compared with the approval record.</li>
+              <li><strong>One action.</strong> Unmatched agents are flagged for the owner to explain.</li>
+             </ul>
+             <div className="tags"><span>Azure</span><span>SSO</span><span>Compliance</span><span>Monitoring</span></div>
+             <a className="project-link" href="/building#orchestra">Read the full project note <span aria-hidden="true">→</span></a>
+            </div>
+           </li>
+           <li data-reveal="" className="entry project project-detail">
+            <img src="/portfolio/nexus-map.svg" alt="Nexus Protocol flow: an agent sends a connection reference and action to a proxy, the Nexus Authority checks caller and user context, and a scoped downstream token is used only inside the proxy." width="360" height="420" loading="lazy" />
+            <div className="project-copy">
+             <div className="project-title-row"><span className="project-status">Architecture concept</span><h3><button className="title-link" data-open="nexus">Nexus Protocol</button></h3></div>
+             <p>Explores how agents can request enterprise actions without holding downstream credentials.</p>
+             <ul className="project-points">
+              <li><strong>Separate identities.</strong> Agent-owned calls are distinct from delegated user access.</li>
+              <li><strong>Scoped permission.</strong> Each action gets a short-lived permission, not a standing credential.</li>
+              <li><strong>Contained tokens.</strong> The proxy holds the downstream token; the agent never sees it.</li>
+             </ul>
+             <div className="tags"><span>Agent Identity</span><span>Delegation</span><span>Policy</span><span>Short-lived Tokens</span></div>
+             <a className="project-link" href="/building#nexus-protocol">Read the full project note <span aria-hidden="true">→</span></a>
+            </div>
+           </li>
           </ol>
          </section>
          <section data-reveal="" className="section" id="research" aria-labelledby="research-title">

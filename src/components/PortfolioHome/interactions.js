@@ -30,6 +30,7 @@ const stories={
    ['What’s working','I deployed a prototype with single sign-on, Azure integration, inventory, compliance checks, and monitoring. The demo combines cloud data with sample scenarios.'],
    ['What’s next','Connect approval to the deployment pipeline and record resource identifiers automatically, so an operator can trace a running agent to the change that created it.']
   ],labels:['Use case','Approval','Onboarding','Cloud discovery'],diagram:'Cloud discovery is compared with agreed onboarding so an unmatched resource can be investigated.',
+  image:'/portfolio/orchestra-map.svg',imageAlt:'Orchestra flow: an approved use case becomes agents and identities, runs in Azure, and is compared with cloud discovery to find matched or unmatched resources.',
   href:'/building#orchestra'
  },
  nexus:{
@@ -41,6 +42,7 @@ const stories={
    ['The proposal','A proxy receives an action and an approved connection reference. Nexus Authority checks the caller, context, and action, then issues scoped, short-lived permission. The proxy handles the downstream token.'],
    ['What I want to prove','Prototype an agent-only model call and a delegated ticket read. Verify that a denied user stays denied, tokens stay out of responses and logs, and measure how long revocation takes when the provider token is already active.']
   ],labels:['Agent request','Nexus proxy','Provider API','Nexus Authority'],diagram:'The proxy checks scoped permission with Nexus Authority before calling the provider with the permitted downstream identity.',
+  image:'/portfolio/nexus-map.svg',imageAlt:'Nexus Protocol flow: an agent sends a connection reference and action to a proxy, the Nexus Authority checks caller and user context, and a scoped downstream token is used only inside the proxy.',
   href:'/building#nexus-protocol'
  }
 };
@@ -58,6 +60,13 @@ export default function mountPortfolio(root) {
   }
   function diagram(labels,caption,key){
    const f=element('figure','',{class:'diagram'});
+   const story=stories[key];
+   if(story.image){
+    const stage=element('div','',{class:'diagram-view'});
+    stage.append(element('img','',{src:story.image,alt:story.imageAlt||caption}));
+    f.append(stage,element('figcaption',caption));
+    return f;
+   }
    const stage=element('div','',{class:'diagram-view'});
    const ns='http://www.w3.org/2000/svg';
    const svg=(name,attrs={},value='')=>{const n=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(value)n.textContent=value;return n;};

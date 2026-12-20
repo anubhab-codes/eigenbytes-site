@@ -732,3 +732,122 @@ main {
     margin-bottom: 56px;
   }
 }
+
+.entry.project.project-detail {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  column-gap: 24px;
+  row-gap: 0;
+  align-items: start;
+}
+
+.entry.project.project-detail > img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  margin: 0;
+  aspect-ratio: 360 / 420;
+  object-fit: contain;
+  border: 1px solid rgba(226, 232, 240, 0.14);
+  border-radius: 8px;
+  background: #111e31;
+}
+
+.project-copy {
+  min-width: 0;
+}
+
+.project-title-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.project-title-row h3 {
+  flex: none;
+}
+
+.project-status {
+  flex: none;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: var(--teal);
+  font: 600 0.62rem/1.2 var(--sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.project-points {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-points li {
+  position: relative;
+  padding-left: 15px;
+  color: var(--secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.project-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.project-points strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.project-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-top: 16px;
+  color: var(--teal);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.diagram-view img {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+@media (max-width: 1279px) {
+  .entry.project.project-detail {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+  }
+
+  .entry.project.project-detail > img {
+    grid-row: auto;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 0;
+  }
+}

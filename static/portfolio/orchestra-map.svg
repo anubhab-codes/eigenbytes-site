@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" role="img" font-family="Inter, system-ui, -apple-system, sans-serif" aria-label="Orchestra flow: an approved use case becomes agents and identities, runs in Azure, and is compared with cloud discovery to find matched or unmatched resources.">
+  <title>Orchestra flow: an approved use case becomes agents and identities, runs in Azure, and is compared with cloud discovery to find matched or unmatched resources.</title>
+  <rect width="360" height="420" rx="10" fill="#111e31"/>
+  <path d="M0 60H360M0 120H360M0 180H360M0 240H360M0 300H360M0 360H360M60 0V420M120 0V420M180 0V420M240 0V420M300 0V420" stroke="#203349" stroke-width=".7" opacity=".45"/>
+  <text x="20" y="21" font-size="8.5" letter-spacing="1.1" fill="#5eead4" font-weight="600">APPROVAL  →  RUNTIME  →  EVIDENCE</text>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 7 3.5 0 7Z" fill="#6ca1b4"/></marker></defs>
+  <rect x="60" y="34" width="240" height="52" rx="8" fill="#172b40" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="180.0" y="56" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">Approved use case</text>
+  <text x="180.0" y="73" text-anchor="middle" font-size="9.5" fill="#94a3b8">owner · purpose · data</text>
+  <rect x="60" y="108" width="240" height="52" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="180.0" y="130" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">Agents &amp; identities</text>
+  <text x="180.0" y="147" text-anchor="middle" font-size="9.5" fill="#94a3b8">tools · deployment history</text>
+  <rect x="60" y="182" width="240" height="52" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="180.0" y="204" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">Azure runtime</text>
+  <text x="180.0" y="221" text-anchor="middle" font-size="9.5" fill="#94a3b8">what is actually running</text>
+  <rect x="60" y="256" width="240" height="52" rx="8" fill="#172b40" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="180.0" y="278" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">Discovery vs approvals</text>
+  <text x="180.0" y="295" text-anchor="middle" font-size="9.5" fill="#94a3b8">project · identity · activity</text>
+  <rect x="28" y="334" width="146" height="52" rx="8" fill="#172b40" stroke="#42617b" stroke-width="1"/>
+  <text x="101.0" y="356" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">Matched</text>
+  <text x="101.0" y="373" text-anchor="middle" font-size="9.5" fill="#94a3b8">monitor usage</text>
+  <rect x="186" y="334" width="146" height="52" rx="8" fill="#2a2113" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="259.0" y="356" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fde68a">Unmatched</text>
+  <text x="259.0" y="373" text-anchor="middle" font-size="9.5" fill="#d6b36a">investigate owner</text>
+  <path d="M180 86V108" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M180 160V182" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M180 234V256" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M180 308V320H101V334" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M180 308V320H259V334" fill="none" stroke="#6ca1b4" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M332 360H346V60H300" fill="none" stroke="#6ca1b4" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="139" y="101" text-anchor="middle" font-size="7.5" fill="#94a3b8">approved</text>
+  <text x="139" y="175" text-anchor="middle" font-size="7.5" fill="#94a3b8">deploy</text>
+  <text x="139" y="249" text-anchor="middle" font-size="7.5" fill="#94a3b8">discover</text>
+  <text x="350" y="210" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 350 210)">review</text>
+
+  <text x="20" y="408" font-size="8.2" fill="#64748b">The approval record is the reference; discovery is the evidence.</text>
+</svg>
