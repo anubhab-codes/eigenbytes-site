@@ -8,6 +8,7 @@ const stories={
    ['The solution','I designed private Azure connectivity, shared models behind API Management, and retrieval permissions tied to each workload identity. Terraform defined the platform controls; application teams kept their configuration in their own repositories.'],
    ['What the design enabled','Reviewers can test whether a model call is approved and attributed to the right team. They can also test that the same agent is denied access to another team’s search data.']
   ],labels:['Published agent','AI gateway','Shared model','Approved data'],diagram:'The agent has separate authorization paths for model use and data retrieval.',
+  image:'/portfolio/secure-map.svg',imageAlt:'Secure Enterprise AI Platform: two teams call a shared model through API Management while each team can read only its own data; cross-team reads are denied.',
   href:'/work/secure-enterprise-ai-platform'
  },
  identity:{
@@ -19,6 +20,7 @@ const stories={
    ['The solution','I designed one runtime with separate web and task pods, external storage, and a separate namespace for data processing. I automated development deployment and wrote a runbook for connectivity, startup, and representative requests and tasks.'],
    ['Impact and benefits','The team could reproduce the development environment and see which stage of a rollout failed. A scheduled peak window doubled the target pod count. That was a capacity change, not a measured latency improvement.']
   ],labels:['Reviewed release','Web pods','Shared database','Task pods'],diagram:'The same revision reaches independently managed web and task pods, with shared database capacity planned explicitly.',
+  image:'/portfolio/identity-map.svg',imageAlt:'Containerizing Enterprise Identity Platforms: one reviewed release deploys web pods, task pods and data processing with separate resource boundaries while sharing a database with an explicit connection budget.',
   href:'/work/containerizing-enterprise-identity'
  },
  orchestra:{

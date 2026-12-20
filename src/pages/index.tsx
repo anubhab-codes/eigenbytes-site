@@ -18,8 +18,8 @@ export default function Home(): ReactNode {
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://eigenbytes.com/" />
         <meta property="og:image" content="https://eigenbytes.com/img/og-default-compressed.png" />
-        <link rel="stylesheet" href="/portfolio/style.css?v=editorial-7" />
-        <link rel="stylesheet" href="/portfolio/portfolio.css?v=editorial-7" />
+        <link rel="stylesheet" href="/portfolio/style.css?v=editorial-11" />
+        <link rel="stylesheet" href="/portfolio/portfolio.css?v=editorial-11" />
       </Head>
       <noscript>
         <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
@@ -73,8 +73,32 @@ export default function Home(): ReactNode {
           <span id="problems" className="eb-legacy-home-anchor" aria-hidden="true" />
           <h2 className="section-title" id="problems-title">Selected work</h2>
           <ol className="rows">
-           <li data-reveal="" className="entry project"><img src="/portfolio/secure.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="secure">Secure Enterprise AI Platform</button></h3><p>Shared model access with separate team permissions. Reviewers can prove that an allowed model call cannot reach another team’s data.</p><div className="tags"><span>Azure</span><span>AI Gateway</span><span>Managed Identity</span></div></div></li>
-           <li data-reveal="" className="entry project"><img src="/portfolio/identity.svg" alt="" width="144" height="82" loading="lazy" /><div><h3><button className="title-link" data-open="identity">Containerizing Enterprise Identity Platforms</button></h3><p>Moved SailPoint IdentityIQ to OpenShift with isolated workloads, repeatable deploys, and capacity that holds at peak.</p><div className="tags"><span>SailPoint IdentityIQ</span><span>OpenShift</span><span>CI/CD</span></div></div></li>
+           <li data-reveal="" className="entry project case-detail">
+            <span className="case-visual">
+             <img src="/portfolio/secure-map.svg" alt="Secure Enterprise AI Platform: two teams call a shared model through API Management while each team can read only its own data; cross-team reads are denied." width="360" height="460" loading="lazy" />
+             <span className="case-hover" aria-hidden="true">↗</span>
+            </span>
+            <div className="case-copy">
+             <div className="case-meta" aria-label="Architecture engagement. Enterprise AI program."><span>Architecture engagement</span><span>Enterprise AI program</span></div>
+             <h3><button className="title-link" data-open="secure">Secure Enterprise AI Platform</button></h3>
+             <p>Shared model access with separate team identities. Reviewers can prove an approved model call cannot reach another team’s data.</p>
+             <div className="tags"><span>Azure</span><span>AI Gateway</span><span>Managed Identity</span></div>
+             <a className="case-link" href="/work/secure-enterprise-ai-platform">View case study <span aria-hidden="true">→</span></a>
+            </div>
+           </li>
+           <li data-reveal="" className="entry project case-detail">
+            <span className="case-visual">
+             <img src="/portfolio/identity-map.svg" alt="Containerizing Enterprise Identity Platforms: one reviewed release deploys web pods, task pods and data processing with separate resource boundaries while sharing a database with an explicit connection budget." width="360" height="460" loading="lazy" />
+             <span className="case-hover" aria-hidden="true">↗</span>
+            </span>
+            <div className="case-copy">
+             <div className="case-meta" aria-label="Development rollout. Platform modernization."><span>Development rollout</span><span>Platform modernization</span></div>
+             <h3><button className="title-link" data-open="identity">Containerizing Enterprise Identity Platforms</button></h3>
+             <p>Moved SailPoint IdentityIQ to OpenShift with isolated workloads, repeatable deploys, and capacity that holds at peak.</p>
+             <div className="tags"><span>SailPoint IdentityIQ</span><span>OpenShift</span><span>CI/CD</span></div>
+             <a className="case-link" href="/work/containerizing-enterprise-identity">View case study <span aria-hidden="true">→</span></a>
+            </div>
+           </li>
           </ol>
           <a className="text-link" href="/work">View all case studies</a>
          </section>
