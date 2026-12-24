@@ -257,3 +257,57 @@ body:has(.eb-preview-home){background:#0f172a}
   .eb-preview-home .mobile-section-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
   .eb-preview-home section,.eb-preview-home .legacy-anchor{scroll-margin-top:72px}
 }
+
+/* Entry motion: the reference's fade, rise and deblur, with a slower
+   cadence. Never animate a fixed/sticky container, and leave content
+   readable without JavaScript or when reduced motion is preferred. */
+@keyframes eb-entry-reveal{
+  from{opacity:0;transform:translateY(10px);filter:blur(4px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes eb-portrait-reveal{
+  from{opacity:0;transform:translateY(8px) scale(.92);filter:blur(5px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .eb-preview-home .rail h1,
+  .eb-preview-home .rail .role,
+  .eb-preview-home .intro-with-portrait .intro,
+  .eb-preview-home .rail nav a,
+  .eb-preview-home .mobile-section-nav a,
+  .eb-preview-home .social li,
+  .eb-preview-home #about>p,
+  .eb-preview-home #experience .entry{
+    animation:eb-entry-reveal 720ms cubic-bezier(.25,.1,.25,1) backwards;
+    animation-delay:var(--entry-delay,80ms);
+  }
+  .eb-preview-home .rail h1{--entry-delay:60ms}
+  .eb-preview-home .rail .role{--entry-delay:160ms}
+  .eb-preview-home .intro-with-portrait .intro{--entry-delay:260ms}
+  .eb-preview-home .intro-with-portrait .portrait{
+    animation:eb-portrait-reveal 940ms cubic-bezier(.25,.1,.25,1) 340ms backwards;
+  }
+  .eb-preview-home nav a:nth-child(1){--entry-delay:420ms}
+  .eb-preview-home nav a:nth-child(2){--entry-delay:500ms}
+  .eb-preview-home nav a:nth-child(3){--entry-delay:580ms}
+  .eb-preview-home nav a:nth-child(4){--entry-delay:660ms}
+  .eb-preview-home nav a:nth-child(5){--entry-delay:740ms}
+  .eb-preview-home nav a:nth-child(6){--entry-delay:820ms}
+  .eb-preview-home .social li:nth-child(1){--entry-delay:760ms}
+  .eb-preview-home .social li:nth-child(2){--entry-delay:840ms}
+  .eb-preview-home .social li:nth-child(3){--entry-delay:920ms}
+  .eb-preview-home .social li:nth-child(4){--entry-delay:1000ms}
+  .eb-preview-home #about>p:nth-of-type(1){--entry-delay:100ms}
+  .eb-preview-home #about>p:nth-of-type(2){--entry-delay:210ms}
+  .eb-preview-home #about>p:nth-of-type(3){--entry-delay:320ms}
+  .eb-preview-home #experience .entry:nth-child(1){--entry-delay:420ms}
+  .eb-preview-home #experience .entry:nth-child(2){--entry-delay:500ms}
+  .eb-preview-home #experience .entry:nth-child(3){--entry-delay:580ms}
+  .eb-preview-home #experience .entry:nth-child(4){--entry-delay:660ms}
+  .eb-preview-home a:focus-visible,
+  .eb-preview-home li:focus-within,
+  .eb-preview-home #about:focus>p{animation:none!important}
+}
+@media (prefers-reduced-motion:reduce),print{
+  .eb-preview-home *{animation:none!important}
+}
