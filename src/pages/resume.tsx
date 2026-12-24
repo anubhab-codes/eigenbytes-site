@@ -23,7 +23,7 @@ const skills = [
 ];
 
 export default function Resume(): ReactNode {
-  const portrait = useBaseUrl('/portfolio/anubhab-portrait.jpg');
+  const portrait = useBaseUrl('/portfolio/editorial-v9/portrait-crop.jpg');
   const pdf = useBaseUrl(profile.links.resumePdf);
   const illustration = useBaseUrl('/img/resume-off-the-clock.png');
   const studio = useBaseUrl('/byte-studio/');
@@ -38,12 +38,12 @@ export default function Resume(): ReactNode {
           <div className="eb-resume__sidebar">
             <header className="eb-resume__identity">
               <div className="eb-resume__portrait">
-                <img src={portrait} alt="Portrait of Anubhab Ghosh" width={2048} height={1536} decoding="async" />
+                <img src={portrait} alt="Portrait of Anubhab Ghosh" width={448} height={448} fetchPriority="high" decoding="async" />
               </div>
               <div className="eb-resume__identity-text">
                 <p className="eb-resume__eyebrow">Résumé</p>
                 <h1>{profile.name}</h1>
-                <p className="eb-resume__role">Identity &amp; Platform Architect</p>
+                <p className="eb-resume__role">AI, Identity &amp; Platform Architect</p>
                 <p className="eb-resume__location">{profile.location}</p>
               </div>
               <address className="eb-resume__contact">
