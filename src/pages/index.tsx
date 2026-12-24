@@ -10,16 +10,16 @@ export default function Home(): ReactNode {
     const element = root.current;
     if (!element) return;
     const links = Array.from(element.querySelectorAll<HTMLAnchorElement>('nav a'));
-    const sections = links.map(link => element.querySelector<HTMLElement>(link.hash));
+    const sections = Array.from(element.querySelectorAll<HTMLElement>('main > section[id]'));
     let frame = 0;
     function active() {
-      const threshold = Math.min(160, window.innerHeight * .25);
+      const threshold = Math.max(120, Math.min(160, window.innerHeight * .25));
       let index = 0;
       sections.forEach((section, i) => {
         if (section && section.getBoundingClientRect().top <= threshold) index = i;
       });
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10) index = sections.length - 1;
-      links.forEach((link, i) => i === index ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
+      links.forEach(link => link.hash === '#' + sections[index]?.id ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
     }
     function scroll() {
       if (!frame) frame = window.requestAnimationFrame(() => {active(); frame = 0;});
@@ -50,7 +50,7 @@ export default function Home(): ReactNode {
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://eigenbytes.com/" />
         <meta property="og:image" content="https://eigenbytes.com/img/og-default-compressed.png" />
-        <link rel="stylesheet" href="/portfolio/editorial-v9/editorial.css" />
+        <link rel="stylesheet" href="/portfolio/editorial-v9/editorial.css?v=rail-2" />
       </Head>
       <div className="eb-preview-home" ref={root}>
 <a className="skip" href="#about">Skip to content</a><div className="glow" aria-hidden="true"></div><div className="frame" id="top">
@@ -60,6 +60,7 @@ export default function Home(): ReactNode {
         <li><a href="https://www.linkedin.com/in/anubhab-ghosh/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path fill="currentColor" stroke="none" d="M20.5 3h-17a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h17a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1ZM8.2 17.9H5.4v-9h2.8v9ZM6.8 7.7a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Zm11.9 10.2h-2.8v-4.4c0-1.4-.3-2.3-1.7-2.3s-1.7 1-1.7 2.3v4.4H9.7v-9h2.7v1.2c.5-.8 1.4-1.4 2.8-1.4 2.8 0 3.5 1.8 3.5 4.1Z" /></svg></a></li>
         <li><a href="mailto:anubhab.connect@outlook.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" /></svg></a></li>
         <li><a href="/resume.pdf" aria-label="Résumé PDF" title="Résumé PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M7 3h7l4 4v13H6V4a1 1 0 0 1 1-1Z" /><path d="M14 3v5h4M9 12h6m-6 4h6" /></svg></a></li></ul></header>
+        <nav className="mobile-section-nav" aria-label="On this page"><a href="#about" aria-current="location"><span></span>About</a><a href="#experience"><span></span>Experience</a><a href="#work"><span></span>Selected work</a><a href="#projects"><span></span>Projects</a><a href="#writing"><span></span>Writing</a><a href="#library"><span></span>Engineering library</a></nav>
         <main id="content">
         <section aria-labelledby="about-title" id="about" tabIndex={-1}><h2 id="about-title">About</h2><p>I like engineering problems that are not well defined yet. I enjoy finding clarity in the mess, designing a solution and building the first version that proves it works. What interests me most is creating systems that solve the problem now and are ready for what comes next.</p><p>Currently, I'm an Advisory Solution Manager at <strong>Deloitte USI</strong>, where I lead identity and AI platform architecture for financial-services clients. My recent work includes designing secure access to shared AI models and modernizing <a href="/work/containerizing-enterprise-identity">SailPoint IdentityIQ on OpenShift</a>. I care about how a system behaves when someone else has to operate it.</p><p>I started out as a software developer before moving into identity architecture. Outside client work, I'm building <a href="/building#orchestra">Orchestra</a> and exploring agent identity through <a href="/building#nexus-protocol">Nexus Protocol</a>. I also enjoy making <a href="https://anubhab-codes.github.io/ai-lab-hub/">small interactive experiments</a> that help me understand how AI systems work.</p></section>
 
