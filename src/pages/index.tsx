@@ -41,6 +41,7 @@ export default function Home(): ReactNode {
       queue();
     }
     function glow(event: PointerEvent) {
+      root.dataset.glowActive = 'true';
       root.style.setProperty('--glow-x', event.clientX + 'px');
       root.style.setProperty('--glow-y', event.clientY + 'px');
     }
@@ -48,6 +49,7 @@ export default function Home(): ReactNode {
     function syncGlow() {
       window.removeEventListener('pointermove', glow);
       if (motion.matches) window.addEventListener('pointermove', glow, {passive: true});
+      else delete root.dataset.glowActive;
     }
     syncGlow();
     motion.addEventListener('change', syncGlow);
@@ -75,10 +77,6 @@ export default function Home(): ReactNode {
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://eigenbytes.com/" />
         <meta property="og:image" content="https://eigenbytes.com/img/og-default-compressed.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:wght@400;500&amp;display=swap" />
-        <link rel="stylesheet" href="/portfolio/editorial-amber.css?v=2" />
       </Head>
       <div className="eb-amber-home" ref={ref}>
 
@@ -97,7 +95,7 @@ export default function Home(): ReactNode {
     </div>
     <div className="rail-bottom">
       <div className="button-group"><a className="button primary" href="mailto:anubhab.connect@outlook.com">Get in touch</a><a className="button secondary" href="/resume.pdf">Résumé</a></div>
-      <ul className="social" aria-label="Social and contact links"><li><a className="icon-link" href="https://github.com/anubhab-codes" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path fill="currentColor" stroke="none" d="M12 1.6a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.5v-2.04c-2.92.63-3.53-1.24-3.53-1.24-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.08-.64.08-.64 1.06.07 1.61 1.08 1.61 1.08.94 1.61 2.47 1.15 3.07.88.1-.68.36-1.15.67-1.41-2.33-.27-4.78-1.17-4.78-5.19 0-1.14.41-2.08 1.08-2.82-.11-.27-.47-1.33.1-2.78 0 0 .88-.28 2.89 1.08a10.17 10.17 0 0 1 5.26 0c2-1.36 2.89-1.08 2.89-1.08.57 1.45.21 2.51.1 2.78.67.74 1.08 1.68 1.08 2.82 0 4.03-2.45 4.92-4.79 5.18.38.33.71.96.71 1.94v2.99c0 .28.19.61.72.5A10.5 10.5 0 0 0 12 1.6Z" /></svg></a></li><li><a className="icon-link" href="https://www.linkedin.com/in/anubhab-ghosh/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path fill="currentColor" stroke="none" d="M20.5 3h-17a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h17a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1ZM8.2 17.9H5.4v-9h2.8v9ZM6.8 7.7a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Zm11.9 10.2h-2.8v-4.4c0-1.4-.3-2.3-1.7-2.3s-1.7 1.1-1.7 2.3v4.4H9.7v-9h2.7v1.2c.5-.8 1.4-1.4 2.8-1.4 2.8 0 3.5 1.8 3.5 4.1Z" /></svg></a></li><li><a className="icon-link" href="mailto:anubhab.connect@outlook.com" aria-label="Email" title="Email"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" /></svg></a></li></ul>
+      <ul className="social" aria-label="Social and contact links"><li><a className="icon-link" href="https://github.com/anubhab-codes" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path fill="currentColor" stroke="none" d="M12 1.6a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.5v-2.04c-2.92.63-3.53-1.24-3.53-1.24-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.08-.64.08-.64 1.06.07 1.61 1.08 1.61 1.08.94 1.61 2.47 1.15 3.07.88.1-.68.36-1.15.67-1.41-2.33-.27-4.78-1.17-4.78-5.19 0-1.14.41-2.08 1.08-2.82-.11-.27-.47-1.33.1-2.78 0 0 .88-.28 2.89 1.08a10.17 10.17 0 0 1 5.26 0c2-1.36 2.89-1.08 2.89-1.08.57 1.45.21 2.51.1 2.78.67.74 1.08 1.68 1.08 2.82 0 4.03-2.45 4.92-4.79 5.18.38.33.71.96.71 1.94v2.99c0 .28.19.61.72.5A10.5 10.5 0 0 0 12 1.6Z" /></svg></a></li><li><a className="icon-link" href="https://www.linkedin.com/in/anubhab-ghosh/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path fill="currentColor" stroke="none" d="M20.5 3h-17a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h17a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1ZM8.2 17.9H5.4v-9h2.8v9ZM6.8 7.7a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Zm11.9 10.2h-2.8v-4.4c0-1.4-.3-2.3-1.7-2.3s-1.7 1.1-1.7 2.3v4.4H9.7v-9h2.7v1.2c.5-.8 1.4-1.4 2.8-1.4 2.8 0 3.5 1.8 3.5 4.1Z" /></svg></a></li><li><a className="icon-link" href="mailto:anubhab.connect@outlook.com" aria-label="Email" title="Email"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4.5 7 7.5 6 7.5-6" /></svg></a></li></ul>
     </div>
   </header>
   <main className="home-main" id="content">
