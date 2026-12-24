@@ -2,6 +2,7 @@
 .eb-resume {
   --resume-bg: var(--eb-bg);
   --resume-line: var(--eb-border-strong);
+  --resume-display: "Newsreader", Georgia, serif;
   background: var(--resume-bg);
   color: var(--eb-text);
   padding: clamp(3rem, 7vw, 6rem) 1.5rem clamp(4rem, 8vw, 7rem);
@@ -34,42 +35,38 @@
   width: 104px;
   height: 104px;
   border: 1px solid var(--resume-line);
-  border-radius: 17px;
+  border-radius: 50%;
   margin: 0 0 1.3rem;
 }
 
 .eb-resume__portrait img {
-  position: absolute;
   display: block;
-  width: 379%;
-  max-width: none;
-  height: auto;
-  left: 50%;
-  top: 50%;
-  transform: translate(-46.5%, -55%);
-  filter: saturate(.67) brightness(.92) contrast(.97);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .eb-resume__eyebrow {
   color: var(--eb-primary);
-  font-size: .76rem;
+  font: 500 .76rem/1.5 var(--eb-font-mono);
   letter-spacing: .12em;
-  font-weight: 700;
   text-transform: uppercase;
   margin: 0 0 .5rem;
 }
 
 .eb-resume__identity h1 {
-  font: 700 clamp(1.95rem, 3.3vw, 2.75rem)/1.05 var(--eb-font-body);
-  letter-spacing: -.045em;
+  font: 500 clamp(2.2rem, 3.6vw, 3.15rem)/1.04 var(--resume-display);
+  letter-spacing: -.02em;
   margin: 0;
   color: var(--eb-text);
 }
 
 .eb-resume__role {
   margin: .6rem 0 .25rem;
-  font-weight: 550;
-  line-height: 1.4;
+  color: var(--eb-primary);
+  font: 500 .8125rem/1.6 var(--eb-font-mono);
+  letter-spacing: .065em;
+  text-transform: uppercase;
 }
 
 .eb-resume__location {
@@ -107,7 +104,7 @@
 .eb-resume__download {
   gap: .55rem;
   border: 1px solid var(--resume-line);
-  border-radius: 7px;
+  border-radius: 999px;
   padding: .48rem .9rem;
   font-size: .9rem;
   font-weight: 620;
@@ -124,8 +121,8 @@
 }
 
 .eb-resume__section > h2 {
-  font: 680 clamp(1.6rem, 2.55vw, 2.03rem)/1.2 var(--eb-font-body);
-  letter-spacing: -.04em;
+  font: 500 clamp(1.85rem, 2.6vw, 2.3rem)/1.2 var(--resume-display);
+  letter-spacing: -.02em;
   margin: 0 0 1.25rem;
 }
 
@@ -172,14 +169,13 @@
 
 .eb-resume__period {
   color: var(--eb-muted);
-  font-size: .81rem;
-  font-weight: 560;
+  font: 400 .78rem/1.6 var(--eb-font-mono);
   white-space: nowrap;
 }
 
 .eb-resume__content h3 {
-  font: 640 1.02rem/1.45 var(--eb-font-body);
-  letter-spacing: -.018em;
+  font: 500 1.25rem/1.32 var(--resume-display);
+  letter-spacing: -.02em;
   margin: 0;
 }
 
@@ -276,8 +272,10 @@
   .eb-resume__contact { margin-bottom: 0; }
   .eb-resume__contact a { min-height: 0; }
   .eb-resume__eyebrow { display: none; }
-  .eb-resume__identity h1 { font-size: 22pt; }
-  .eb-resume__section > h2 { font-size: 14pt; margin-bottom: 7pt; break-after: avoid; }
+  .eb-resume__identity h1 { font: 700 22pt/1.05 var(--eb-font-body); }
+  .eb-resume__role { font: 500 10pt/1.4 var(--eb-font-body); text-transform: none; letter-spacing: normal; }
+  .eb-resume__content h3 { font: 640 10.5pt/1.3 var(--eb-font-body); }
+  .eb-resume__section > h2 { font: 680 14pt/1.2 var(--eb-font-body); margin-bottom: 7pt; break-after: avoid; }
   .eb-resume__section + .eb-resume__section { margin-top: 10pt; }
   .eb-resume__entry, .eb-resume__skill, .eb-resume__education li { break-inside: avoid; }
   .eb-resume__entry { padding-bottom: 8pt; }
