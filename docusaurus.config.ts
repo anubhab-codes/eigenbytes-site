@@ -104,7 +104,7 @@ const config: Config = {
     ],
     colorMode: {
       defaultMode: 'dark',
-      disableSwitch: false,
+      disableSwitch: true,
       respectPrefersColorScheme: false,
     },
 
@@ -149,25 +149,32 @@ const config: Config = {
 
     prism: {
       theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      darkTheme: {
+        ...prismThemes.dracula,
+        plain: {color: '#D6D1C9', backgroundColor: '#151920'},
+        styles: [
+          ...prismThemes.dracula.styles,
+          {types: ['comment', 'prolog', 'doctype'], style: {color: '#ABA59C'}},
+        ],
+      },
     },
 
     mermaid: {
       theme: {dark: 'base', light: 'base'},
       options: {
         themeVariables: {
-          primaryColor: '#0e2a33',
-          primaryTextColor: '#e9eef7',
-          primaryBorderColor: '#2dd4bf',
-          lineColor: '#5b667a',
-          secondaryColor: '#131b2c',
-          tertiaryColor: '#0d1320',
-          edgeLabelBackground: '#0d1320',
-          clusterBkg: '#0d1320',
-          clusterBorder: '#2a3548',
-          titleColor: '#e9eef7',
-          nodeTextColor: '#e9eef7',
-          textColor: '#e9eef7',
+          primaryColor: '#262B33',
+          primaryTextColor: '#ECE8E1',
+          primaryBorderColor: '#E3A548',
+          lineColor: '#6A707A',
+          secondaryColor: '#171B22',
+          tertiaryColor: '#151920',
+          edgeLabelBackground: '#151920',
+          clusterBkg: '#151920',
+          clusterBorder: '#3A3F47',
+          titleColor: '#ECE8E1',
+          nodeTextColor: '#ECE8E1',
+          textColor: '#ECE8E1',
           fontFamily: 'Inter, system-ui, sans-serif',
         },
       },

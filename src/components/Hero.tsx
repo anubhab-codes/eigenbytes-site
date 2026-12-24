@@ -17,12 +17,12 @@ function IdentityGraph() {
       <svg viewBox="0 0 480 300">
         <defs>
           <linearGradient id="ebEdge" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2dd4bf" />
-            <stop offset="100%" stopColor="#3b82f6" />
+            <stop offset="0%" stopColor="#E3A548" />
+            <stop offset="100%" stopColor="#F1BD73" />
           </linearGradient>
           <radialGradient id="ebCore" cx="35%" cy="30%" r="80%">
-            <stop offset="0%" stopColor="#5eead4" />
-            <stop offset="100%" stopColor="#0e7c86" />
+            <stop offset="0%" stopColor="#F1BD73" />
+            <stop offset="100%" stopColor="#BD8330" />
           </radialGradient>
         </defs>
 
@@ -66,8 +66,8 @@ function IdentityGraph() {
         </g>
 
         <g fill="var(--eb-surface-2)" fontFamily="var(--eb-font-mono)" fontSize="9" textAnchor="middle">
-          <text x="240" y="147" fill="#04211d">IDENTITY</text>
-          <text x="240" y="159" fill="#04211d" opacity="0.75">GRAPH</text>
+          <text x="240" y="147" fill="#15120C">IDENTITY</text>
+          <text x="240" y="159" fill="#15120C" opacity="0.75">GRAPH</text>
         </g>
 
         <g fill="var(--eb-ember-500)">

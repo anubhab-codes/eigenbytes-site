@@ -373,9 +373,9 @@ div[class^='codeBlockTitle'] {
 
 /* Mermaid */
 .docusaurus-mermaid-container {
-  border: 1px solid #1e293b;
+  border: 1px solid var(--eb-border);
   border-radius: var(--eb-radius);
-  background: #0b1220;
+  background: var(--eb-bg);
   padding: 20px;
   margin: 1.4rem 0;
   overflow-x: auto;
@@ -387,11 +387,11 @@ div[class^='codeBlockTitle'] {
 .docusaurus-mermaid-container .edgeLabel p,
 .docusaurus-mermaid-container .cluster-label,
 .docusaurus-mermaid-container .cluster-label p {
-  color: #e9eef7 !important;
+  color: var(--eb-text) !important;
 }
 
 .docusaurus-mermaid-container text {
-  fill: #e9eef7 !important;
+  fill: var(--eb-text) !important;
 }
 
 /* Doc landing pages */
@@ -610,39 +610,39 @@ div[class^='codeBlockTitle'] {
 }
 
 .eb-callout--info {
-  border-left-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.06);
+  border-left-color: var(--eb-info);
+  background: rgba(168, 190, 213, 0.06);
 }
 .eb-callout--info .eb-callout__icon {
-  background: rgba(59, 130, 246, 0.14);
-  color: #2563eb;
+  background: rgba(168, 190, 213, 0.14);
+  color: var(--eb-info);
 }
 
 .eb-callout--tip {
-  border-left-color: var(--eb-teal-500);
-  background: rgba(20, 184, 166, 0.07);
+  border-left-color: var(--eb-success);
+  background: rgba(152, 199, 165, 0.07);
 }
 .eb-callout--tip .eb-callout__icon {
-  background: rgba(20, 184, 166, 0.14);
-  color: var(--eb-teal-600);
+  background: rgba(152, 199, 165, 0.14);
+  color: var(--eb-success);
 }
 
 .eb-callout--warning {
   border-left-color: var(--eb-ember-500);
-  background: rgba(245, 158, 11, 0.08);
+  background: rgba(227, 165, 72, 0.08);
 }
 .eb-callout--warning .eb-callout__icon {
-  background: rgba(245, 158, 11, 0.16);
-  color: #b45309;
+  background: rgba(227, 165, 72, 0.16);
+  color: var(--eb-primary);
 }
 
 .eb-callout--danger {
-  border-left-color: #ef4444;
-  background: rgba(239, 68, 68, 0.07);
+  border-left-color: var(--eb-danger);
+  background: rgba(243, 155, 145, 0.07);
 }
 .eb-callout--danger .eb-callout__icon {
-  background: rgba(239, 68, 68, 0.14);
-  color: #dc2626;
+  background: rgba(243, 155, 145, 0.14);
+  color: var(--eb-danger);
 }
 
 .eb-keytakeaway {

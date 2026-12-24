@@ -37,8 +37,8 @@ graph TB
     F --> I[Feature Vector]
     H --> I
     
-    style A fill:#0e3a44
-    style I fill:#134e5e
+    style A fill:#3A3021
+    style I fill:#262B33
 ```
 
 **Key Timing Features:**
@@ -70,8 +70,8 @@ graph TB
     E --> F[Dense Layer<br/>32 units<br/>ReLU Activation]
     F --> G[Output Layer<br/>SoftMax<br/>51 users]
     
-    style A fill:#0e3a44
-    style G fill:#134e5e
+    style A fill:#3A3021
+    style G fill:#262B33
 ```
 
 **Architecture Summary:**
@@ -108,7 +108,7 @@ graph LR
     D --> F[Captures Rhythm]
     
     style E fill:#7f1d1d
-    style F fill:#134e5e
+    style F fill:#262B33
 ```
 
 | Aspect | Traditional ML | LSTM |
@@ -140,8 +140,8 @@ graph LR
     F --> G[Create Sequences<br/>Sliding Window]
     G --> H[Train/Test Split<br/>80/20]
     
-    style A fill:#0e3a44
-    style H fill:#134e5e
+    style A fill:#3A3021
+    style H fill:#262B33
 ```
 
 **Processing Steps:**
@@ -233,7 +233,7 @@ graph LR
     D --> E[Final<br/>Acc: 83.00%]
     
     style A fill:#7f1d1d
-    style E fill:#134e5e
+    style E fill:#262B33
 ```
 
 **Observations:**
@@ -371,13 +371,13 @@ graph TB
     A --> F[Standing]
     A --> G[Laying]
     
-    style A fill:#0e3a44
-    style B fill:#134e5e
-    style C fill:#134e5e
-    style D fill:#134e5e
-    style E fill:#134e5e
-    style F fill:#134e5e
-    style G fill:#134e5e
+    style A fill:#3A3021
+    style B fill:#262B33
+    style C fill:#262B33
+    style D fill:#262B33
+    style E fill:#262B33
+    style F fill:#262B33
+    style G fill:#262B33
 ```
 
 ### Sensor Data Sources
@@ -418,8 +418,8 @@ graph TB
     I --> K
     J --> K
     
-    style A fill:#0e3a44
-    style K fill:#134e5e
+    style A fill:#3A3021
+    style K fill:#262B33
 ```
 
 **Feature Categories:**
@@ -453,8 +453,8 @@ graph TB
     H --> I[Dense Layer<br/>32 units, ReLU]
     I --> J[Output Layer<br/>6 classes, Sigmoid]
     
-    style A fill:#0e3a44
-    style J fill:#134e5e
+    style A fill:#3A3021
+    style J fill:#262B33
 ```
 
 **Architecture Summary:**
@@ -483,7 +483,7 @@ graph LR
     B[GRU/LSTM] -->|Temporal Features| C
     C --> D[Superior Performance]
     
-    style D fill:#134e5e
+    style D fill:#262B33
 ```
 
 | Component | Strength | Application |
@@ -516,8 +516,8 @@ graph LR
     D --> E[One-Hot Encode Labels<br/>6 classes]
     E --> F[Ready for Training]
     
-    style A fill:#0e3a44
-    style F fill:#134e5e
+    style A fill:#3A3021
+    style F fill:#262B33
 ```
 
 **Training Configuration:**
@@ -709,9 +709,9 @@ graph TB
     E -->|Medium| G[Voice Check]
     E -->|High| H[Face Check]
     
-    style C fill:#0e3a44
+    style C fill:#3A3021
     style D fill:#1e3a5f
-    style F fill:#134e5e
+    style F fill:#262B33
     style G fill:#6b4e00
     style H fill:#7f1d1d
 ```

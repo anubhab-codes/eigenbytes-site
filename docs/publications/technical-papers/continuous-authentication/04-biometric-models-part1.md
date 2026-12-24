@@ -28,8 +28,8 @@ graph TB
     D --> E[L2 Normalization<br/>Unit Hypersphere]
     E --> F[512-D Embedding]
     
-    style A fill:#0e3a44
-    style F fill:#134e5e
+    style A fill:#3A3021
+    style F fill:#262B33
 ```
 
 **Architecture Components:**
@@ -93,8 +93,8 @@ graph LR
     EA -.->|Minimize| EP
     EA -.->|Maximize| EN
     
-    style A fill:#134e5e
-    style P fill:#134e5e
+    style A fill:#262B33
+    style P fill:#262B33
     style N fill:#7f1d1d
 ```
 
@@ -149,7 +149,7 @@ graph LR
     E -->|Loss: 0.1966| F[Convergence]
     
     style A fill:#7f1d1d
-    style F fill:#134e5e
+    style F fill:#262B33
 ```
 
 **Observations:**
@@ -277,8 +277,8 @@ graph TB
     N --> O[Dense Layer<br/>64 units]
     O --> P[Output Layer<br/>SoftMax<br/>665 speakers]
     
-    style A fill:#0e3a44
-    style P fill:#134e5e
+    style A fill:#3A3021
+    style P fill:#262B33
 ```
 
 **Architecture Summary:**
@@ -337,8 +337,8 @@ graph LR
     F --> G[Normalization<br/>Mean=0, Std=1]
     G --> H[Mel Spectrogram<br/>128x94]
     
-    style A fill:#0e3a44
-    style H fill:#134e5e
+    style A fill:#3A3021
+    style H fill:#262B33
 ```
 
 **Preprocessing Steps:**
@@ -374,8 +374,8 @@ graph TB
     D --> G
     G --> H[Context Vector<br/>64-D]
     
-    style A fill:#0e3a44
-    style H fill:#134e5e
+    style A fill:#3A3021
+    style H fill:#262B33
 ```
 
 **Benefits:**

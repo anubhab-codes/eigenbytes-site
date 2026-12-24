@@ -172,7 +172,7 @@ graph TB
     E --> F[Normalization]
     F --> G[To Risk Classifier]
     
-    style E fill:#134e5e
+    style E fill:#262B33
     style G fill:#1e3a5f
 ```
 
