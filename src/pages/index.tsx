@@ -78,7 +78,7 @@ export default function Home(): ReactNode {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:wght@400;500&amp;display=swap" />
-        <link rel="stylesheet" href="/portfolio/editorial-amber.css?v=1" />
+        <link rel="stylesheet" href="/portfolio/editorial-amber.css?v=2" />
       </Head>
       <div className="eb-amber-home" ref={ref}>
 
