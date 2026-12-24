@@ -69,6 +69,17 @@ body:has(.eb-amber-home) { background: #0f1115; }
 .eb-amber-home .icon-link:hover { color: var(--accent); background: var(--surface); }
 .eb-amber-home .home-main { min-width: 0; padding: 96px 0 56px; }
 .eb-amber-home .home-main > section { position: relative; margin-bottom: 112px; scroll-margin-top: 96px; }
+
+/* Each desktop navigation destination owns at least the remaining viewport.
+   Bottom padding preserves the existing section rhythm when content is long. */
+@media (min-width: 961px) {
+  .eb-amber-home .home-main > section:not(.contact) {
+    min-block-size: calc(100vh - 96px + 2px);
+    min-block-size: calc(100dvh - 96px + 2px);
+    margin-bottom: 0;
+    padding-bottom: 112px;
+  }
+}
 .eb-amber-home .legacy-anchor { position: absolute; top: 0; width: 0; height: 0; scroll-margin-top: 96px; }
 .eb-amber-home .section-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .eb-amber-home #about:focus { outline: none; }
