@@ -1,48 +1,51 @@
-/* Eigenbytes design tokens — "Obsidian · Teal · Ember" */
+/* EigenBytes — charcoal, warm neutrals and amber.
+   The semantic tokens are shared by all Docusaurus pages. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --eb-ink-950: #0F1115;
+  --eb-ink-900: #151920;
+  --eb-ink-800: #171B22;
+  --eb-ink-700: #262B33;
+  --eb-ink-600: #3A3F47;
 
-:root {
-  --eb-ink-950: #0f172a;
-  --eb-ink-900: #111c33;
-  --eb-ink-800: #16213a;
-  --eb-ink-700: #1b2742;
-  --eb-ink-600: #223050;
+  /* Compatibility aliases for existing components. */
+  --eb-teal-300: #F1BD73;
+  --eb-teal-400: #E3A548;
+  --eb-teal-500: #E3A548;
+  --eb-teal-600: #E3A548;
+  --eb-teal-700: #A97024;
+  --eb-ember-400: #F1BD73;
+  --eb-ember-500: #E3A548;
+  --eb-ember-600: #BD8330;
+  --eb-blue-500: #A8BED5;
 
-  --eb-teal-300: #5eead4;
-  --eb-teal-400: #2dd4bf;
-  --eb-teal-500: #14b8a6;
-  --eb-teal-600: #0e7c86;
-  --eb-teal-700: #0b6670;
-
-  --eb-ember-400: #fbbf24;
-  --eb-ember-500: #f59e0b;
-  --eb-ember-600: #d97706;
-
-  --eb-blue-500: #3b82f6;
-
-  /* Semantic — light */
-  --eb-bg: #f7f8fb;
-  --eb-bg-elevated: #eef1f7;
-  --eb-surface: #ffffff;
-  --eb-surface-2: #f1f4f9;
-  --eb-surface-3: #e9edf5;
-  --eb-border: #e3e8f0;
-  --eb-border-strong: #cfd7e6;
-  --eb-text: #0b1220;
-  --eb-text-soft: #33405a;
-  --eb-muted: #5b667a;
-  --eb-faint: #8b95a8;
-  --eb-primary: #0e7c86;
-  --eb-primary-soft: rgba(14, 124, 134, 0.1);
-  --eb-accent: #b45309;
-  --eb-accent-soft: rgba(217, 119, 6, 0.12);
-  --eb-glow: linear-gradient(135deg, #14b8a6, #3b82f6);
-  --eb-grid-line: rgba(11, 18, 32, 0.055);
-  --eb-shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
-  --eb-shadow-md: 0 12px 32px -12px rgba(11, 18, 32, 0.18);
-  --eb-shadow-lg: 0 32px 64px -24px rgba(11, 18, 32, 0.28);
-  --eb-hero-bg: radial-gradient(900px 480px at 78% -10%, rgba(45, 212, 191, 0.16), transparent 62%),
-    radial-gradient(700px 420px at 8% 0%, rgba(59, 130, 246, 0.12), transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
+  --eb-bg: #0F1115;
+  --eb-bg-elevated: #151920;
+  --eb-surface: #151920;
+  --eb-surface-2: #171B22;
+  --eb-surface-3: #20242B;
+  --eb-border: #262B33;
+  --eb-border-strong: #3A3F47;
+  --eb-text: #ECE8E1;
+  --eb-text-soft: #D6D1C9;
+  --eb-muted: #ABA59C;
+  --eb-faint: #8F8A82;
+  --eb-primary: #E3A548;
+  --eb-on-accent: #15120C;
+  --eb-primary-soft: rgba(227, 165, 72, 0.10);
+  --eb-accent: #E3A548;
+  --eb-accent-soft: rgba(227, 165, 72, 0.10);
+  --eb-info: #A8BED5;
+  --eb-success: #98C7A5;
+  --eb-danger: #F39B91;
+  --eb-glow: linear-gradient(135deg, #E3A548, #F1BD73);
+  --eb-grid-line: rgba(236, 232, 225, 0.05);
+  --eb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --eb-shadow-md: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+  --eb-shadow-lg: 0 40px 80px -32px rgba(0, 0, 0, 0.7);
+  --eb-hero-bg: radial-gradient(800px 450px at 78% -8%, rgba(227, 165, 72, 0.08), transparent 70%),
+    #0F1115;
 
   --eb-font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --eb-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -61,30 +64,4 @@
   --eb-dur-fast: 160ms;
   --eb-dur: 280ms;
   --eb-dur-slow: 560ms;
-}
-
-[data-theme='dark'] {
-  --eb-bg: #0f172a;
-  --eb-bg-elevated: #111c33;
-  --eb-surface: #16213a;
-  --eb-surface-2: #1b2742;
-  --eb-surface-3: #223050;
-  --eb-border: #1e293b;
-  --eb-border-strong: #334155;
-  --eb-text: #e2e8f0;
-  --eb-text-soft: #cbd5e1;
-  --eb-muted: #94a3b8;
-  --eb-faint: #64748b;
-  --eb-primary: #5eead4;
-  --eb-primary-soft: rgba(94, 234, 212, 0.1);
-  --eb-accent: #fbbf24;
-  --eb-accent-soft: rgba(251, 191, 36, 0.1);
-  --eb-glow: linear-gradient(135deg, #5eead4, #60a5fa);
-  --eb-grid-line: rgba(226, 232, 240, 0.05);
-  --eb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --eb-shadow-md: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
-  --eb-shadow-lg: 0 40px 80px -32px rgba(0, 0, 0, 0.7);
-  --eb-hero-bg: radial-gradient(600px circle at 78% -8%, rgba(29, 78, 216, 0.16), transparent 70%),
-    radial-gradient(700px 420px at 8% 0%, rgba(94, 234, 212, 0.07), transparent 60%),
-    linear-gradient(180deg, #0f172a 0%, #0f172a 100%);
 }

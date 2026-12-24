@@ -32,7 +32,7 @@ graph TB
         B3[Inference: 150ms]
     end
     
-    style PreTrained fill:#134e5e
+    style PreTrained fill:#262B33
     style Custom fill:#6b4e00
 ```
 
@@ -74,7 +74,7 @@ graph LR
     A -->|2.30%| D[EER]
     B -->|5.10%| D
     
-    style A fill:#134e5e
+    style A fill:#262B33
     style B fill:#6b4e00
 ```
 
@@ -138,7 +138,7 @@ graph TB
     C --> F[11 users&lt;br/>21.6% of total]
     D --> G[3 users&lt;br/>5.9% of total]
     
-    style B fill:#134e5e
+    style B fill:#262B33
     style C fill:#6b4e00
     style D fill:#7f1d1d
 ```
@@ -180,12 +180,12 @@ graph LR
     A --> F[Standing&lt;br/>83.8%]
     A --> G[Laying&lt;br/>95.2%]
     
-    style B fill:#134e5e
-    style C fill:#134e5e
-    style D fill:#134e5e
+    style B fill:#262B33
+    style C fill:#262B33
+    style D fill:#262B33
     style E fill:#7f1d1d
     style F fill:#6b4e00
-    style G fill:#134e5e
+    style G fill:#262B33
 ```
 
 **Activity-Specific Analysis:**
@@ -232,7 +232,7 @@ flowchart LR
     F -->|88.2% Success| D
     F -->|11.8% Fail| G[Deny Access]
     
-    style D fill:#134e5e
+    style D fill:#262B33
     style E fill:#6b4e00
     style F fill:#7f1d1d
     style G fill:#7f1d1d
@@ -397,10 +397,10 @@ graph LR
     A --> E[Decision Logic&lt;br/>12ms]
     
     style A fill:#1e3a5f
-    style B fill:#134e5e
-    style C fill:#134e5e
-    style D fill:#134e5e
-    style E fill:#134e5e
+    style B fill:#262B33
+    style C fill:#262B33
+    style D fill:#262B33
+    style E fill:#262B33
 ```
 
 **Detailed Latency Breakdown:**
@@ -448,7 +448,7 @@ graph LR
     D -->|3 instances| E[30K users]
     D -->|10 instances| F[100K users]
     
-    style F fill:#134e5e
+    style F fill:#262B33
 ```
 
 **Scaling Recommendations:**
@@ -590,7 +590,7 @@ graph TB
     E --> F
     
     style A fill:#6b4e00
-    style F fill:#134e5e
+    style F fill:#262B33
 ```
 
 **Specific Recommendations:**

@@ -1,4 +1,4 @@
-/* The web résumé shares the homepage’s spacing, teal accents, and portrait. */
+/* The web résumé shares the homepage’s spacing, amber accents, and portrait. */
 .eb-resume {
   --resume-bg: var(--eb-bg);
   --resume-line: var(--eb-border-strong);
@@ -8,8 +8,8 @@
 }
 
 [data-theme='dark'] .eb-resume {
-  --resume-bg: #0f172a;
-  --resume-line: #35445b;
+  --resume-bg: var(--eb-bg);
+  --resume-line: var(--eb-border-strong);
 }
 
 .eb-resume__grid {

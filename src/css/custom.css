@@ -10,17 +10,17 @@
    ============================================================ */
 
 :root {
-  --ifm-color-primary: #0e7c86;
-  --ifm-color-primary-dark: #0c6f78;
-  --ifm-color-primary-darker: #0b696f;
-  --ifm-color-primary-darkest: #09565c;
-  --ifm-color-primary-light: #108994;
-  --ifm-color-primary-lighter: #11909c;
-  --ifm-color-primary-lightest: #14a3b0;
+  --ifm-color-primary: #E3A548;
+  --ifm-color-primary-dark: #D69A3C;
+  --ifm-color-primary-darker: #C88B32;
+  --ifm-color-primary-darkest: #B87B27;
+  --ifm-color-primary-light: #EAB35E;
+  --ifm-color-primary-lighter: #F1BD73;
+  --ifm-color-primary-lightest: #F5CC95;
 
   --ifm-background-color: var(--eb-bg);
   --ifm-background-surface-color: var(--eb-surface);
-  --ifm-font-color-base: var(--eb-text);
+  --ifm-font-color-base: var(--eb-text-soft);
   --ifm-font-color-secondary: var(--eb-muted);
   --ifm-heading-color: var(--eb-text);
   --ifm-link-color: var(--eb-primary);
@@ -32,16 +32,16 @@
   --ifm-heading-font-weight: 650;
 
   --ifm-navbar-height: var(--eb-nav-h);
-  --ifm-navbar-background-color: rgba(255, 255, 255, 0.82);
+  --ifm-navbar-background-color: rgba(15, 17, 21, 0.88);
   --ifm-navbar-shadow: none;
   --ifm-navbar-link-color: var(--eb-text-soft);
   --ifm-navbar-link-hover-color: var(--eb-text);
 
-  --ifm-footer-background-color: #0f172a;
-  --ifm-footer-color: #94a3b8;
-  --ifm-footer-link-color: #cbd5e1;
-  --ifm-footer-link-hover-color: #ffffff;
-  --ifm-footer-title-color: #ffffff;
+  --ifm-footer-background-color: var(--eb-bg);
+  --ifm-footer-color: var(--eb-muted);
+  --ifm-footer-link-color: var(--eb-text-soft);
+  --ifm-footer-link-hover-color: var(--eb-text);
+  --ifm-footer-title-color: var(--eb-text);
 
   --ifm-toc-border-color: var(--eb-border);
   --ifm-color-emphasis-0: var(--eb-surface);
@@ -53,30 +53,33 @@
   --ifm-color-emphasis-800: var(--eb-text);
   --ifm-color-emphasis-900: var(--eb-text);
 
+  --ifm-color-white: #ECE8E1;
+  --ifm-button-color: var(--eb-on-accent);
+  --ifm-code-background: var(--eb-surface-2);
   --ifm-code-font-size: 92%;
   --ifm-global-radius: 10px;
   --ifm-global-border-width: 1px;
   --ifm-hr-border-color: var(--eb-border);
-  --docusaurus-highlighted-code-line-bg: rgba(94, 234, 212, 0.12);
+  --docusaurus-highlighted-code-line-bg: rgba(227, 165, 72, 0.12);
 
   --ifm-scrollbar-track-background-color: transparent;
   --ifm-scrollbar-thumb-background-color: var(--eb-border-strong);
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #5eead4;
-  --ifm-color-primary-dark: #4de3cd;
-  --ifm-color-primary-darker: #3bd9c2;
-  --ifm-color-primary-darkest: #2cc9b2;
-  --ifm-color-primary-light: #6ef0dc;
-  --ifm-color-primary-lighter: #82f3e2;
-  --ifm-color-primary-lightest: #a7f8ec;
+  --ifm-color-primary: #E3A548;
+  --ifm-color-primary-dark: #D69A3C;
+  --ifm-color-primary-darker: #C88B32;
+  --ifm-color-primary-darkest: #B87B27;
+  --ifm-color-primary-light: #EAB35E;
+  --ifm-color-primary-lighter: #F1BD73;
+  --ifm-color-primary-lightest: #F5CC95;
 
   --ifm-background-color: var(--eb-bg);
   --ifm-background-surface-color: var(--eb-surface);
-  --ifm-navbar-background-color: rgba(15, 23, 42, 0.78);
-  --ifm-footer-background-color: #0f172a;
-  --docusaurus-highlighted-code-line-bg: rgba(94, 234, 212, 0.14);
+  --ifm-navbar-background-color: rgba(15, 17, 21, 0.88);
+  --ifm-footer-background-color: var(--eb-bg);
+  --docusaurus-highlighted-code-line-bg: rgba(227, 165, 72, 0.14);
 }
 
 /* ============================================================
@@ -92,7 +95,7 @@ html {
 
 body {
   background: var(--eb-bg);
-  color: var(--eb-text);
+  color: var(--eb-text-soft);
   letter-spacing: -0.005em;
 }
 
@@ -103,7 +106,7 @@ h1, h2, h3, h4, h5, h6 {
 
 ::selection {
   background: var(--eb-primary);
-  color: #ffffff;
+  color: var(--eb-on-accent);
 }
 
 a {
@@ -229,7 +232,7 @@ a {
 
 [data-theme='dark'] .navbar-cta {
   background: var(--eb-teal-400);
-  color: #04121a !important;
+  color: var(--eb-on-accent) !important;
   border-color: var(--eb-teal-400);
 }
 
@@ -413,14 +416,14 @@ a.header-github-link {
 }
 
 .eb-btn--primary:hover {
-  color: var(--eb-bg);
+  color: var(--eb-on-accent);
   box-shadow: var(--eb-shadow-md);
 }
 
 [data-theme='dark'] .eb-btn--primary {
   background: var(--eb-teal-400);
   border-color: var(--eb-teal-400);
-  color: #04121a;
+  color: var(--eb-on-accent);
 }
 
 .eb-btn--ghost {
@@ -437,7 +440,7 @@ a.header-github-link {
 .eb-btn--accent {
   background: var(--eb-ember-500);
   border-color: var(--eb-ember-500);
-  color: #1a1200;
+  color: var(--eb-on-accent);
 }
 
 .eb-btn--sm {
@@ -487,7 +490,7 @@ a.header-github-link {
 }
 
 .eb-chip--accent {
-  border-color: rgba(217, 119, 6, 0.35);
+  border-color: rgba(227, 165, 72, 0.35);
   background: var(--eb-accent-soft);
   color: var(--eb-accent);
 }
@@ -497,9 +500,9 @@ a.header-github-link {
    ============================================================ */
 
 .eb-footer {
-  background: #0f172a;
-  color: #94a3b8;
-  border-top: 1px solid rgba(226, 232, 240, 0.08);
+  background: var(--eb-bg);
+  color: var(--eb-muted);
+  border-top: 1px solid rgba(236, 232, 225, 0.08);
 }
 
 .eb-footer__inner {
@@ -520,7 +523,7 @@ a.header-github-link {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #ffffff;
+  color: var(--eb-text);
   font-family: var(--eb-font-display);
   font-weight: 650;
   font-size: 1.05rem;
@@ -528,7 +531,7 @@ a.header-github-link {
 }
 
 .eb-footer__brand:hover {
-  color: #ffffff;
+  color: var(--eb-text);
   text-decoration: none;
 }
 
@@ -537,7 +540,7 @@ a.header-github-link {
   max-width: 34ch;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #94a3b8;
+  color: var(--eb-muted);
 }
 
 .eb-footer__col-title {
@@ -545,7 +548,7 @@ a.header-github-link {
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #64748b;
+  color: var(--eb-faint);
   margin-bottom: 14px;
 }
 
@@ -559,13 +562,13 @@ a.header-github-link {
 }
 
 .eb-footer__links a {
-  color: #cbd5e1;
+  color: var(--eb-text-soft);
   font-size: 0.9rem;
   text-decoration: none;
 }
 
 .eb-footer__links a:hover {
-  color: #ffffff;
+  color: var(--eb-text);
   text-decoration: none;
 }
 
@@ -577,7 +580,7 @@ a.header-github-link {
   flex-wrap: wrap;
   padding-top: 24px;
   font-size: 0.8rem;
-  color: #6b7890;
+  color: var(--eb-faint);
 }
 
 .eb-footer__status {
@@ -592,18 +595,18 @@ a.header-github-link {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #5eead4;
-  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.18);
+  background: #E3A548;
+  box-shadow: 0 0 0 3px rgba(227, 165, 72, 0.18);
   animation: eb-pulse 3.2s var(--eb-ease-in-out) infinite;
 }
 
 @keyframes eb-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.22);
+    box-shadow: 0 0 0 2px rgba(227, 165, 72, 0.22);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(94, 234, 212, 0);
+    box-shadow: 0 0 0 6px rgba(227, 165, 72, 0);
   }
 }
 
@@ -749,9 +752,9 @@ a.header-github-link {
 /* Keep the navbar background tied to the active theme even when Infima's
    :root declaration is loaded after the custom theme variables. */
 html[data-theme='dark'] .navbar {
-  background: rgba(6, 9, 17, 0.78);
+  background: rgba(15, 17, 21, 0.88);
 }
 
 html[data-theme='light'] .navbar {
-  background: rgba(247, 248, 251, 0.82);
+  background: rgba(15, 17, 21, 0.88);
 }

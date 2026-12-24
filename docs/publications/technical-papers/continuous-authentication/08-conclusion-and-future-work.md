@@ -33,7 +33,7 @@ graph TB
     K --> N[Minimal User<br/>Friction]
     
     style A fill:#7f1d1d
-    style F fill:#134e5e
+    style F fill:#262B33
     style K fill:#1e3a5f
 ```
 
@@ -118,9 +118,9 @@ graph LR
     A --> E[Insider Threat<br/>Detection: 70-75%]
     
     style A fill:#1e3a5f
-    style B fill:#134e5e
-    style C fill:#134e5e
-    style D fill:#134e5e
+    style B fill:#262B33
+    style C fill:#262B33
+    style D fill:#262B33
     style E fill:#6b4e00
 ```
 
@@ -312,7 +312,7 @@ graph TB
     D --> E
     
     style A fill:#6b4e00
-    style E fill:#134e5e
+    style E fill:#262B33
 ```
 
 **Specific Actions:**
@@ -381,7 +381,7 @@ graph TB
     F --> C
     
     style D fill:#1e3a5f
-    style E fill:#134e5e
+    style E fill:#262B33
 ```
 
 **Benefits:**

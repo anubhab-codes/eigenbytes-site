@@ -54,7 +54,7 @@ graph TB
     E --> F[Normalization]
     F --> G[Random Forest Classifier]
     
-    style E fill:#0e3a44
+    style E fill:#3A3021
     style G fill:#1e3a5f
 ```
 
@@ -111,8 +111,8 @@ graph LR
     F --> G
     G --> H[To Classifier]
     
-    style A fill:#0e3a44
-    style H fill:#134e5e
+    style A fill:#3A3021
+    style H fill:#262B33
 ```
 
 **Example Calculations:**
@@ -173,8 +173,8 @@ graph TB
     I --> K[Medium Risk]
     I --> L[High Risk]
     
-    style A fill:#0e3a44
-    style J fill:#134e5e
+    style A fill:#3A3021
+    style J fill:#262B33
     style K fill:#6b4e00
     style L fill:#7f1d1d
 ```
@@ -233,8 +233,8 @@ graph LR
     G --> H[Hyperparameter Tuning]
     H --> I[Final Model]
     
-    style A fill:#0e3a44
-    style I fill:#134e5e
+    style A fill:#3A3021
+    style I fill:#262B33
 ```
 
 **Training Configuration:**
@@ -293,7 +293,7 @@ graph TB
     
     style B fill:#7f1d1d
     style C fill:#6b4e00
-    style D fill:#134e5e
+    style D fill:#262B33
 ```
 
 **Key Insights:**
@@ -458,7 +458,7 @@ graph LR
     B -->|0.50 <= P < 0.80| D[Medium Risk]
     B -->|P < 0.50| E[High Risk]
     
-    style C fill:#134e5e
+    style C fill:#262B33
     style D fill:#6b4e00
     style E fill:#7f1d1d
 ```
@@ -524,7 +524,7 @@ flowchart TB
     Deny --> Alert[Security Alert]
     Alert --> End([Session Terminated])
     
-    style Continue fill:#134e5e
+    style Continue fill:#262B33
     style Deny fill:#7f1d1d
     style Voice fill:#6b4e00
     style Face fill:#6b4e00
@@ -550,7 +550,7 @@ graph TB
     
     G --> H[Adjusted<br/>Risk Levels]
     
-    style A fill:#0e3a44
+    style A fill:#3A3021
     style H fill:#1e3a5f
 ```
 
